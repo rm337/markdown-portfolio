@@ -72,5 +72,7 @@ function frame(now){ if(!paused){ const t=(now-T0-tOff)/1000; draw(t); } request
 <div id="demo-mark" aria-hidden="true">DEMO</div>
 <div id="demo-end" role="dialog" aria-label="Demo finished"><strong>That's the demo.</strong><span>The full version runs full screen, with no time limit or watermark.</span><button type="button" onclick="location.reload()">Play it again</button></div>
 <script>setTimeout(()=>{document.getElementById('c').remove();document.getElementById('demo-end').style.display='flex';},40000);</script>
+<script src="../shared/print-request.js"></script>
+<script src="../shared/print-this.js" data-app="demo"></script>
 </body>
 </html>

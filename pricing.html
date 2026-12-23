@@ -235,6 +235,7 @@
     <a href="index.html#contact">Contact</a>
   </footer>
 
+  <script src="shared/print-request.js"></script>
   <script>
     (() => {
       const form = document.getElementById('orderForm');
@@ -262,14 +263,7 @@
         } catch { return ''; }
       };
 
-      const requestLink = provider => {
-        const request = new URLSearchParams({
-          q9_textbox7: selectedTitle,
-          q31_textarea29: `Print provider: ${provider}. Please confirm the available product, size, material, and price.`
-        });
-        return `https://form.jotform.com/262514078519057?${request.toString().replace(/\+/g, "%20")}`;
-      };
-
+      const requestLink = provider => window.studioPrintRequest({ title: selectedTitle, printer: provider });
       if (selectedTitle) {
         document.getElementById('selection-empty').hidden = true;
         document.getElementById('selection-panel').hidden = false;

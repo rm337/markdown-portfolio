@@ -24,5 +24,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;',
 function run(){const raw=seed.value.trim();if(!raw){results.innerHTML='<div class="result"><b>Need a seed</b><p>Give the machine one raw thought first.</p></div>';return}const words=raw.split(/\s+/);const last=words[words.length-1]||raw;const first=words[0]||raw;const angles=[['Literal Flip','Treat “'+raw+'” as if one key word became a real object, instruction, warning, or physical event.'],['Double Read','Keep “'+raw+'” intact, but build the concept around a second interpretation that lands a beat later.'],['Collision','Crash “'+first+'” into the sound, meaning, or expectation around “'+last+'” and look for the phrase that should not work but somehow does.']];results.innerHTML=angles.map(a=>'<div class="result"><b>'+a[0]+'</b><p>'+esc(a[1])+'</p></div>').join('');const q=encodeURIComponent(raw);toSpitter.href='tshirt-spitter.html?seed='+q+'&source=spit-out';toLab.href='t-shirt-design-lab.html?seed='+q+'&source=spit-out'}
 document.querySelector('#spark').onclick=run;document.querySelector('#clear').onclick=()=>{seed.value='';results.innerHTML='<div class="result"><b>Waiting</b><p>One thought in. Three angles out.</p></div>';seed.focus()};
 </script>
+<script src="shared/print-request.js"></script>
+<script src="shared/print-this.js" data-app="shirt"></script>
 </body>
 </html>
