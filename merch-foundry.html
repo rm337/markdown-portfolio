@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Artifact Foundry | Inkspirations Studios</title>
+<meta name="description" content="Studio Artifact Foundry for Inkspirations Studios: coasters, Robertisms, shirt ideas, Ocean of Ink pieces, Data Zoology humor, and custom art prints.">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="css/rooms.css">
+<style>
+*{box-sizing:border-box}
+:root{
+  --ink:#050711;
+  --deep:#071427;
+  --azure:#0174F3;
+  --cyan:#56d9ff;
+  --paper:#f5efe5;
+  --mint:#83f3ba;
+  --amber:#ffb45c;
+  --coral:#f28a6b;
+  --white:#f8fbff;
+  --soft:rgba(248,251,255,.74);
+  --muted:rgba(248,251,255,.5);
+  --line:rgba(248,251,255,.15);
+  --panel:rgba(6,14,28,.74);
+  --shadow:0 28px 90px rgba(0,0,0,.4);
+}
+html,body{min-height:100%}
+body{margin:0;background:var(--ink);color:var(--white);font-family:Georgia,"Times New Roman",serif;line-height:1.55;overflow-x:hidden;padding-bottom:122px}
+body::before{content:"";position:fixed;inset:0;z-index:-3;background:
+  radial-gradient(circle at 18% 12%,rgba(86,217,255,.2),transparent 26%),
+  radial-gradient(circle at 72% 16%,rgba(1,116,243,.24),transparent 28%),
+  radial-gradient(circle at 82% 82%,rgba(255,180,92,.1),transparent 30%),
+  linear-gradient(160deg,#050711 0%,#071427 54%,#02040a 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:-2;opacity:.2;background-image:
+  linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:76px 76px;mask-image:linear-gradient(to bottom,black,transparent 72%)}
+button,input,select,textarea{font:inherit}
+a{color:inherit}
+.foundry-atmosphere{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.foundry-note{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border:1px solid rgba(248,251,255,.18);background:rgba(86,217,255,.08);box-shadow:0 0 24px rgba(1,116,243,.28);transform:rotate(var(--r));animation:drift var(--d) ease-in-out infinite alternate}
+.foundry-spark{position:absolute;left:var(--x);bottom:-10vh;width:var(--s);height:var(--s);border-radius:50%;background:rgba(248,251,255,.58);box-shadow:0 0 14px rgba(86,217,255,.58);opacity:0;animation:rise var(--d) linear infinite;animation-delay:var(--delay)}
+.shell{position:relative;z-index:2;padding:5rem clamp(1rem,4vw,3rem) 2rem}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.45fr);gap:clamp(1.5rem,4vw,3rem);align-items:end;margin-bottom:1.25rem}
+.kicker,.status,.btn,.field label,.pill,.idea-card small,.board-card small,.protocol{font-family:Arial,sans-serif;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.kicker{font-size:.72rem;color:var(--cyan);margin:0 0 .8rem}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(3rem,7.6vw,6.8rem);line-height:.9;margin-bottom:1rem}
+.hero-copy{max-width:860px;color:var(--soft);font-size:clamp(1.08rem,2vw,1.34rem)}
+.mission{border:1px solid var(--line);background:var(--panel);padding:1rem;box-shadow:var(--shadow)}
+.mission strong{display:block;color:var(--paper);margin-bottom:.35rem}
+.mission p{color:var(--soft);margin:0}
+.foundry-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.62fr);gap:1rem;align-items:start}
+.panel{border:1px solid var(--line);background:rgba(6,14,28,.72);box-shadow:var(--shadow);backdrop-filter:blur(16px)}
+.panel-head{display:flex;justify-content:space-between;gap:1rem;align-items:end;padding:1rem;border-bottom:1px solid var(--line)}
+.panel-head h2{font-size:1.55rem;margin:0}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;padding:1rem;border-bottom:1px solid var(--line)}
+.field{display:grid;gap:.3rem}
+.field label{font-size:.62rem;color:var(--paper)}
+.field select{min-height:38px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--white);padding:.55rem .65rem}
+.field select:focus,.btn:focus,.idea-card:focus{outline:2px solid rgba(86,217,255,.68);outline-offset:2px}
+.field option{background:#071427;color:var(--white)}
+.intake-wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;padding:1rem}
+.idea-card{min-height:218px;text-align:left;color:var(--white);border:1px solid var(--line);background:
+  radial-gradient(circle at 32% 18%,color-mix(in srgb,var(--accent,var(--cyan)) 30%,transparent),transparent 30%),
+  linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));padding:1rem;display:flex;flex-direction:column;cursor:pointer}
+.idea-card:hover,.idea-card.active{border-color:var(--accent,var(--cyan));transform:translateY(-2px)}
+.idea-card small{font-size:.6rem;color:var(--accent,var(--cyan))}
+.idea-card h3{font-size:1.28rem;line-height:1.08;margin:.5rem 0 .35rem}
+.idea-card p{color:var(--soft);margin:0 0 .85rem}
+.card-meta{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:auto}
+.status,.pill,.protocol{display:inline-flex;align-items:center;min-height:26px;padding:.34rem .48rem;border:1px solid var(--line);background:rgba(255,255,255,.045);font-size:.58rem;color:var(--muted)}
+.status{color:var(--paper)}
+.detail{position:sticky;top:1rem}
+.detail-body{padding:1rem;display:grid;gap:1rem}
+.spark-box{border:1px solid rgba(86,217,255,.28);background:rgba(1,116,243,.12);padding:1rem}
+.spark-box strong{display:block;color:var(--paper);margin-bottom:.35rem}
+.spark-box p{color:var(--soft);margin:0}
+.detail-grid{display:grid;gap:.75rem}
+.detail-item{border-left:2px solid var(--accent,var(--cyan));padding-left:.85rem}
+.detail-item strong{display:block;color:var(--paper);margin-bottom:.2rem}
+.detail-item p{color:var(--soft);margin:0}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.btn{min-height:42px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--white);padding:.72rem .85rem;font-size:.65rem;cursor:pointer}
+.btn.primary{background:var(--azure);border-color:rgba(86,217,255,.45)}
+.btn:hover{border-color:rgba(86,217,255,.72);transform:translateY(-1px)}
+.message{color:var(--mint);min-height:1.35rem;margin:0}
+.section-row{margin-top:1rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.board-card{border:1px solid var(--line);background:rgba(6,14,28,.68);padding:1rem;min-height:250px}
+.board-card small{display:block;font-size:.6rem;color:var(--cyan);margin-bottom:.65rem}
+.showcase-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.75rem;margin:1rem 0}
+.showcase-card{position:relative;display:grid;align-content:end;min-height:190px;grid-column:span 2;border:1px solid var(--line);background:linear-gradient(145deg,rgba(1,116,243,.14),rgba(86,217,255,.04)),rgba(6,14,28,.7);padding:1rem;overflow:hidden;box-shadow:var(--shadow)}
+.showcase-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 18%,rgba(86,217,255,.18),transparent 34%);pointer-events:none}
+.showcase-card > *{position:relative;z-index:1}
+.showcase-card strong{font-size:1.28rem;line-height:1.08;color:var(--paper)}
+.showcase-card p{color:var(--soft);margin:.45rem 0 0}
+.image-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:.75rem}
+.image-slot{min-height:110px;border:1px dashed rgba(86,217,255,.36);background:rgba(1,116,243,.08);display:grid;place-items:center;text-align:center;color:var(--muted);font-family:Arial,sans-serif;font-size:.62rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;padding:.75rem}
+.image-slot-live{position:relative;overflow:hidden;padding:0;border-style:solid;background:#02050c}
+.image-slot-live img{width:100%;height:100%;min-height:110px;object-fit:cover;display:block}
+.image-slot-live em{position:absolute;left:.45rem;right:.45rem;bottom:.45rem;z-index:1;color:var(--paper);font-style:normal;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.image-slot-live::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 36%,rgba(2,5,12,.82));pointer-events:none}
+.shirt-list,.archive-list,.custom-list,.protocol-list{display:grid;gap:.6rem;padding:0;margin:0;list-style:none;color:var(--soft)}
+.shirt-list li,.archive-list li,.custom-list li,.protocol-list li{border-left:2px solid rgba(86,217,255,.35);padding-left:.75rem}
+.score{color:var(--paper);font-family:Arial,sans-serif;font-size:.74rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.protocol-list strong{color:var(--paper)}
+@keyframes rise{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}12%{opacity:.5}78%{opacity:.34}100%{transform:translate3d(var(--sway),-116vh,0) scale(1.15);opacity:0}}
+@keyframes drift{from{transform:translateY(-8px) rotate(var(--r));opacity:.3}to{transform:translateY(10px) rotate(calc(var(--r) + 6deg));opacity:.75}}
+@media(max-width:1120px){
+  .hero,.foundry-grid{grid-template-columns:1fr}
+  .detail{position:static}
+  .section-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .showcase-card{grid-column:span 3}
+}
+@media(max-width:700px){
+  body{padding-bottom:190px}
+  .shell{padding-top:3rem}
+  .intake-wall,.section-row{grid-template-columns:1fr}
+  .showcase-grid,.image-slots{grid-template-columns:1fr}
+  .showcase-card{grid-column:auto}
+  .filters{display:grid}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+  .foundry-atmosphere{display:none}
+}
+</style>
+</head>
+<body data-room-id="merch-concept-foundry">
+<div class="foundry-atmosphere" id="foundryAtmosphere" aria-hidden="true"></div>
+<div data-room-nav></div>
+<main class="shell">
+  <header class="hero">
+    <div>
+      <p class="kicker">Final Room / Studio Artifact Foundry</p>
+      <h1>Where selected studio pieces can come home.</h1>
+      <p class="hero-copy">Coasters, functional art, Robertisms, T-shirt ideas, Ocean of Ink artifacts, Data Zoology artifacts, and custom art prints gathered like a museum gift shop with a studio pulse.</p>
+      <p class="hero-copy">If something here belongs with you, here are the ways to bring it home. Artwork first, story second, product third.</p>
+    </div>
+    <aside class="mission" aria-label="Foundry mission">
+      <strong>Artifacts with a source</strong>
+      <p>Every object here points back to a phrase, artwork, room, memory, or blue studio atmosphere that gave it a reason to exist.</p>
+    </aside>
+  </header>
+
+  <section class="showcase-grid" aria-label="Merch foundry collection areas">
+    <article class="showcase-card" id="coasters">
+      <small class="kicker">Functional Art</small>
+      <strong>Coaster Studies / Functional Art</strong>
+      <p>Coaster sets, surface studies, object photos, and usable art experiments connected to the Inkspirations artifact world.</p>
+      <div class="image-slots image-slots-live">
+        <span class="image-slot image-slot-live"><img src="assets/images/portfolio/coasters/thumbs/curved-blue-object-coaster-study-thumb.jpg" alt="Curved blue coaster study"><em>Blue Current</em></span>
+        <span class="image-slot image-slot-live"><img src="assets/images/portfolio/coasters/thumbs/blue-wave-wood-panel-functional-art-thumb.jpg" alt="Blue wave wood panel functional art"><em>Wood Panel</em></span>
+        <span class="image-slot image-slot-live"><img src="assets/images/portfolio/coasters/thumbs/wood-round-functional-art-thumb.jpg" alt="Round wood functional art study"><em>Natural Round</em></span>
+      </div>
+    </article>
+    <article class="showcase-card">
+      <small class="kicker">Robertisms</small>
+      <strong>Robertisms / Phrase Stories</strong>
+      <p>Studio phrases, strange sparks, and poetic one-liners connected to shirts, stickers, coasters, rooms, and story paths.</p>
+      <div class="actions"><a class="btn" href="robertisms.html">Open Case Files</a></div>
+    </article>
+    <article class="showcase-card">
+      <small class="kicker">Apparel</small>
+      <strong>T-Shirt Ideas</strong>
+      <p>Wearable ideas connected to Robertisms, rooms, artwork, and the studio voice.</p>
+      <div class="actions"><a class="btn" href="inksults.html">Explore INKSULTS Sarcasm Wear</a></div>
+    </article>
+    <article class="showcase-card">
+      <small class="kicker">Ocean of Ink</small>
+      <strong>Ocean of Ink Artifacts</strong>
+      <p>Blue-current objects, studio marks, coaster sets, apparel, and atmosphere-driven print ideas.</p>
+    </article>
+    <article class="showcase-card">
+      <small class="kicker">Data Zoology</small>
+      <strong>Data Zoology Artifacts</strong>
+      <p>Field-guide humor for metrics, strange data creatures, and analyst culture.</p>
+    </article>
+    <article class="showcase-card">
+      <small class="kicker">Prints</small>
+      <strong>Custom Art Prints</strong>
+      <p>Custom artwork, personalized quote designs, and gallery pieces that can become print editions.</p>
+    </article>
+  </section>
+
+  <section class="foundry-grid">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="kicker">Studio Artifact Table</p>
+          <h2>Stories, objects, and future pieces</h2>
+        </div>
+        <span class="status" id="ideaCount">Pieces Loading</span>
+      </div>
+      <div class="filters" aria-label="Idea filters">
+        <div class="field">
+          <label for="categoryFilter">Thread</label>
+          <select id="categoryFilter"></select>
+        </div>
+        <div class="field">
+          <label for="statusFilter" hidden>Studio stage</label><select id="statusFilter" hidden></select>
+        </div>
+      </div>
+      <div class="intake-wall" id="ideaWall" aria-label="Merch concept idea cards"></div>
+    </div>
+
+    <aside class="panel detail" aria-live="polite">
+      <div class="panel-head">
+        <div>
+          <p class="kicker">Artifact Notes</p>
+          <h2 id="detailTitle">Select a piece</h2>
+        </div>
+        <span class="status" id="detailStatus">Available</span>
+      </div>
+      <div class="detail-body">
+        <div class="spark-box">
+          <strong>Studio Spark</strong>
+          <p id="sparkText">Press the spark button to surface one studio artifact prompt.</p>
+        </div>
+        <div class="actions">
+          <button class="btn primary" type="button" id="sparkButton">Random Studio Spark</button>
+          <button class="btn" type="button" id="bringIdeaHome">Bring This Home</button>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-item"><strong>Phrase</strong><p id="detailPhrase"></p></div>
+          <div class="detail-item"><strong>Notes</strong><p id="detailNotes"></p></div>
+          <div class="detail-item"><strong>Possible Form</strong><p id="detailProduct"></p></div>
+          <div class="detail-item"><strong>Best Fit</strong><p id="detailReviews"></p></div>
+        </div>
+        <p class="message" id="actionMessage"></p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="section-row" aria-label="Foundry boards">
+    <article class="board-card">
+      <small>T-Shirt Design Lab</small>
+      <ul class="shirt-list" id="shirtList"></ul>
+    </article>
+    <article class="board-card">
+      <small>Robertisms Archive</small>
+      <ul class="archive-list" id="archiveList"></ul>
+    </article>
+    <article class="board-card">
+      <small>Custom Work Board</small>
+      <ul class="custom-list">
+        <li>Custom shirts <span class="score">Ask About This Piece</span></li>
+        <li>Custom art prints <span class="score">View Print Options</span></li>
+        <li>Coaster studies / functional art <span class="score">Bring It to Your Table</span></li>
+        <li>Personalized quote designs <span class="score">Ask About This Piece</span></li>
+        <li>Music-inspired designs <span class="score">Ask About This Piece</span></li>
+        <li>Ocean of Ink artifacts <span class="score">Bring This Home</span></li>
+        <li>Data Zoology artifacts <span class="score">Ask About This Piece</span></li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="section-row" aria-label="Review protocols and path system">
+    <article class="board-card">
+      <small>Ways To Bring Pieces Home</small>
+      <ul class="protocol-list">
+        <li>Bring This Piece Home</li>
+        <li>Bring This Home</li>
+        <li>Bring It to Your Table</li>
+        <li>View Print Options</li>
+        <li>Ask About This Piece</li>
+        <li>Reserve This Piece</li>
+      </ul>
+    </article>
+    <article class="board-card">
+      <small>Artifact Families</small>
+      <ul class="protocol-list">
+        <li><strong>Coasters:</strong> usable blue-current table pieces</li>
+        <li><strong>Functional Art:</strong> physical studio objects</li>
+        <li><strong>Robertisms:</strong> phrases with a story</li>
+        <li><strong>Prints:</strong> approved artwork editions</li>
+      </ul>
+    </article>
+    <article class="board-card">
+      <small>Future Studio Editions</small>
+      <ul class="protocol-list">
+        <li>Robert-approved artifact photos</li>
+        <li>Specific print links when editions are ready</li>
+        <li>Small-batch table pieces</li>
+        <li>Custom quote and room-inspired artwork</li>
+      </ul>
+    </article>
+  </section>
+</main>
+
+<script>
+(() => {
+  const categories = ["All","Coasters","Robertisms","T-Shirt Ideas","Artifact Concepts","Custom Art Prints","Tech Humor","Data Zoology","Music","Flight","Ocean of Ink","Creative Thinking","Custom Work"];
+  const statuses = ["All","Beginning","Worth Saving","Exploring","Designing","Ready for Mockup","Ready for Store","Archived"];
+  const sparks = ["coaster path","print edition path","custom artwork path","story card path"];
+  const ideas = [
+    {title:"Inkspirations Coaster Studies",phrase:"Coaster Studies / Functional Art",category:"Coasters",notes:"Functional art objects using blue current, ink texture, and studio mark language, represented with real coaster and object photos.",status:"Ready for Mockup",product:"Coaster set / functional art",front:"Blue current surface set",back:"Inkspirations Studios object label",visual:"Three-object photo grid plus texture closeups",audience:"Collectors, gift buyers, studio visitors",humor:"Low",wearability:92,reviews:["MVR","QCP","VJR"]},
+    {title:"Ocean of Ink Coaster Set",phrase:"Ocean of Ink Coasters",category:"Ocean of Ink",notes:"A merch line built from the core blue atmosphere: water, ink drift, light, and usable tabletop pieces.",status:"Ready for Mockup",product:"Coaster set / print object",front:"Deep blue ink surface",back:"Small studio mark and edition label",visual:"Royal blue object mockup with electric edge glow",audience:"Art buyers and studio supporters",humor:"Low",wearability:89,reviews:["MVR","QCP"]},
+    {title:"Custom Art Print Series",phrase:"Custom Art Prints",category:"Custom Art Prints",notes:"A clean artifact path for selected artwork, commissioned phrase work, and limited print editions.",status:"Ready for Mockup",product:"Print / commission path",front:"Artwork-led print preview",back:"Edition note and studio label",visual:"Gallery print previews with title labels",audience:"Clients, collectors, employers",humor:"Low",wearability:95,reviews:["MVR","VJR","QCP"]},
+    {title:"Ocean of Ink Studio Goods",phrase:"Ocean of Ink Studio Goods",category:"Artifact Concepts",notes:"A broader artifact family for coasters, stickers, cards, small prints, and apparel tied to the central atmosphere.",status:"Exploring",product:"Artifact family",front:"Blue-current collection badge",back:"Made inside Inkspirations Studios",visual:"Product family board with image previews",audience:"Studio visitors and collectors",humor:"Low",wearability:88,reviews:["SBI","VJR"]},
+    {title:"All My PUPS Are On A Leash",phrase:"All My PUPS Are On A Leash",category:"Tech Humor",notes:"Tech phrase with controlled-chaos energy. Could become a minimal front phrase with a process-control badge.",status:"Exploring",product:"T-shirt / sticker",front:"Bold phrase, small leash-line motif",back:"Process control, but make it wearable.",visual:"Terminal-clean with cyan micro labels",audience:"Developers and automation people",humor:"High",wearability:82,reviews:["MVR","QCP"]},
+    {title:"FLITLE Deck",phrase:"FLITLE Deck",category:"Flight",notes:"Playful Flight Deck cousin. Keep it as an intentional studio oddity, not an accident.",status:"Beginning",product:"Limited shirt / room badge",front:"FLITLE DECK",back:"Altitude uncertain. Signal beautiful.",visual:"Flight tag, radar line, tiny typo-glow",audience:"Flight Deck fans",humor:"Medium",wearability:68,reviews:["SBI"]},
+    {title:"Browser Wars",phrase:"Browser Wars",category:"Tech Humor",notes:"Broad tech joke with strong visual potential. Browser tabs, error codes, compatibility battle marks.",status:"Designing",product:"T-shirt / poster",front:"Browser Wars",back:"May the cached force be with you.",visual:"Layered browser-tab grid",audience:"Web builders and QA people",humor:"High",wearability:88,reviews:["MVR","QCP","VJR"]},
+    {title:"Cheese Burglar",phrase:"Cheese Burglar",category:"Creative Thinking",notes:"Absurd phrase with mascot potential. Needs tasteful restraint to avoid novelty overload.",status:"Worth Saving",product:"Sticker / casual tee",front:"Cheese Burglar",back:"No crumbs. No witnesses.",visual:"Small character sketch card with restrained comic timing",audience:"Odd humor people",humor:"Very high",wearability:70,reviews:["SBI","MVR"]},
+    {title:"Data Zoology Research Institute",phrase:"Data Zoology Research Institute",category:"Data Zoology",notes:"Strongest institutional-world candidate. Feels like a full collection, not just one shirt.",status:"Ready for Mockup",product:"T-shirt / poster / sticker pack",front:"Institute seal and title",back:"Classifying rare metrics since the last metric migration.",visual:"Field badge, specimen tags, archive labels",audience:"Analysts, data scientists, data builders",humor:"Medium",wearability:94,reviews:["MVR","QCP","VJR"]},
+    {title:"Data Zoology Field Notes",phrase:"Data Zoology Field Notes",category:"Data Zoology",notes:"A product concept for cards, stickers, and shirts around rare metrics, metric creatures, and strange analytical sightings.",status:"Exploring",product:"Sticker pack / shirt / print",front:"Field note specimen label",back:"Observed in the data wild.",visual:"Archive tags, specimen cards, electric blue grid",audience:"Data teams and analysts",humor:"Medium",wearability:87,reviews:["MVR","SBI"]},
+    {title:"Someone Licking A Shadow",phrase:"Someone Licking A Shadow",category:"Robertisms",notes:"Surreal Robertism. Best as quiet type plus one strange ink mark.",status:"Beginning",product:"Shirt / hidden clue later",front:"Someone Licking A Shadow",back:"Evidence of imagination found at the scene.",visual:"Minimal serif phrase, blue ink smear",audience:"Artists and surreal humor fans",humor:"Strange",wearability:61,reviews:["SBI"]},
+    {title:"My Code Turned Into $pagetti",phrase:"My Code Turned Into $pagetti",category:"Tech Humor",notes:"Great typo-symbol phrase. Could use code-string typography and a tiny noodle-line visual.",status:"Exploring",product:"T-shirt / mug later",front:"My Code Turned Into $pagetti",back:"Refactor sauce not included.",visual:"Code snippet with noodle contour",audience:"Coders and debugging survivors",humor:"High",wearability:86,reviews:["MVR","QCP"]},
+    {title:"Completion Through Expansion",phrase:"Completion Through Expansion",category:"Robertisms",notes:"More poetic, less joke. Premium creative philosophy shirt candidate.",status:"Designing",product:"Premium tee / print",front:"Completion Through Expansion",back:"The work grows until it knows what it is.",visual:"Serif phrase, studio mark, calm spacing",audience:"Artists, writers, builders",humor:"Low",wearability:90,reviews:["VJR","MVR"]},
+    {title:"Future Factors",phrase:"Future Factors",category:"Creative Thinking",notes:"Sounds like a collection title. Could connect to planning, risk, and creative forecasting.",status:"Worth Saving",product:"Collection label / shirt",front:"Future Factors",back:"Variables not yet visible.",visual:"Data-grid meets sketchbook",audience:"Thinkers, planners, creative operators",humor:"Low",wearability:78,reviews:["SBI"]},
+    {title:"Casa Ruckus",phrase:"Casa Ruckus",category:"Music",notes:"Feels like a music-room phrase or lively studio-house identity.",status:"Beginning",product:"Shirt / music room badge",front:"Casa Ruckus",back:"Quiet was never on the lease.",visual:"Warm house mark plus blue signal",audience:"Music people, studio friends",humor:"Medium",wearability:76,reviews:["SBI","VJR"]},
+    {title:"Very Polite Dictionary",phrase:"Very Polite Dictionary",category:"Creative Thinking",notes:"Odd and gentle. Could become a typographic poster or understated shirt.",status:"Worth Saving",product:"T-shirt / poster",front:"Very Polite Dictionary",back:"Definitions that knock first.",visual:"Dictionary entry layout, soft paper texture",audience:"Writers and word nerds",humor:"Medium",wearability:84,reviews:["MVR","SBI"]}
+  ];
+  let selected = 0;
+  const ideaWall = document.getElementById("ideaWall");
+  const categoryFilter = document.getElementById("categoryFilter");
+  const statusFilter = document.getElementById("statusFilter");
+  const ideaCount = document.getElementById("ideaCount");
+  const actionMessage = document.getElementById("actionMessage");
+
+  function escapeHtml(value){
+    return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char]));
+  }
+  function fillSelect(select, values){
+    select.innerHTML = values.map(value => `<option>${escapeHtml(value)}</option>`).join("");
+  }
+  function accentFor(category){
+    return {
+      "Robertisms":"#f5efe5",
+      "Tech Humor":"#56d9ff",
+      "Data Zoology":"#83f3ba",
+      "Music":"#ff8a1f",
+      "Flight":"#9ed0ff",
+      "Ocean of Ink":"#0174F3",
+      "Creative Thinking":"#f28a6b",
+      "Custom Work":"#83f3ba"
+    }[category] || "#56d9ff";
+  }
+  function productTypesForIdea(item){
+    const text = `${item.product} ${item.category} ${item.phrase}`.toLowerCase();
+    const products = [];
+    if(text.includes("shirt") || text.includes("tee") || text.includes("apparel")) products.push("tshirt");
+    if(text.includes("coaster") || text.includes("tile") || text.includes("functional")) products.push("tile");
+    if(text.includes("print") || text.includes("poster")) products.push("print");
+    if(text.includes("sticker")) products.push("sticker");
+    if(!products.length) products.push("tshirt", "sticker", "other");
+    products.push("contact");
+    return Array.from(new Set(products));
+  }
+  function displayStatus(item){
+    const text = `${item.status} ${item.product} ${item.category}`.toLowerCase();
+    if(text.includes("coaster") || text.includes("functional") || text.includes("tile")) return "Bring It to Your Table";
+    if(text.includes("print") || text.includes("poster")) return "View Print Options";
+    if(text.includes("wood")) return "Bring This Home";
+    if(text.includes("archived")) return "Archive Piece";
+    return "Ask About This Piece";
+  }
+  function ideaBringHomePayload(item){
+    return {
+      id: `foundry-${item.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}`,
+      title: item.title,
+      description: item.phrase,
+      about: item.notes,
+      story: `${item.front} / ${item.back}. Visual direction: ${item.visual}.`,
+      medium: item.category,
+      products: productTypesForIdea(item),
+      recommendations: {
+        artwork: item.category === "Coasters" ? "Inkspirations Coasters / Functional Art" : "Custom Art Print Series",
+        room: "Merch Concept Foundry",
+        playlist: item.category === "Music" ? "Music Room" : "Ocean of Ink",
+        robertism: item.category === "Robertisms" ? item.phrase : "Kojax Case Files"
+      },
+      source: "Merch Concept Foundry"
+    };
+  }
+  function filteredIdeas(){
+    return ideas.filter(item => (categoryFilter.value === "All" || item.category === categoryFilter.value) && (statusFilter.value === "All" || item.status === statusFilter.value));
+  }
+  function renderIdeas(){
+    const items = filteredIdeas();
+    ideaCount.textContent = `${items.length} ${items.length === 1 ? "Idea" : "Ideas"}`;
+    ideaWall.innerHTML = items.map(item => {
+      const index = ideas.indexOf(item);
+      return `<button class="idea-card${selected === index ? " active" : ""}" type="button" data-index="${index}" style="--accent:${accentFor(item.category)}">
+        <small>${escapeHtml(item.category)} / ${escapeHtml(item.product)}</small>
+        <h3>${escapeHtml(item.title)}</h3>
+        <p>${escapeHtml(item.notes)}</p>
+        <div class="card-meta"><span class="pill">${escapeHtml(item.phrase)}</span></div>
+      </button>`;
+    }).join("");
+    ideaWall.querySelectorAll(".idea-card").forEach(card => {
+      card.addEventListener("click",() => {
+        selected = Number(card.dataset.index);
+        renderIdeas();
+        renderDetail();
+      });
+    });
+  }
+  function renderDetail(){
+    const item = ideas[selected];
+    document.documentElement.style.setProperty("--accent", accentFor(item.category));
+    document.getElementById("detailTitle").textContent = item.title;
+    document.getElementById("detailStatus").textContent = displayStatus(item);
+    document.getElementById("detailPhrase").textContent = item.phrase;
+    document.getElementById("detailNotes").textContent = `${item.front} / ${item.back}. Visual direction: ${item.visual}. Audience: ${item.audience}.`;
+    document.getElementById("detailProduct").textContent = item.product;
+    document.getElementById("detailReviews").textContent = displayStatus(item);
+  }
+  function renderBoards(){
+    const shirtList = document.getElementById("shirtList");
+    const archiveList = document.getElementById("archiveList");
+    shirtList.innerHTML = ideas.filter(item => item.product.toLowerCase().includes("shirt") || item.product.toLowerCase().includes("tee")).slice(0,6).map(item => `<li><strong>${escapeHtml(item.title)}</strong><br>${escapeHtml(item.front)} <span class="score">Ask About This Piece</span></li>`).join("");
+    archiveList.innerHTML = ideas.filter(item => item.category === "Robertisms" || item.category === "Creative Thinking").map(item => `<li>${escapeHtml(item.phrase)} <span class="score">${escapeHtml(displayStatus(item))}</span></li>`).join("");
+  }
+  function markStatus(status){
+    ideas[selected].status = status;
+    const key = "inkMerchFoundryActions";
+    const saved = JSON.parse(localStorage.getItem(key) || "[]");
+    saved.unshift({title:ideas[selected].title,status,date:new Date().toLocaleString()});
+    localStorage.setItem(key, JSON.stringify(saved.slice(0,30)));
+    actionMessage.textContent = `${ideas[selected].title} marked ${status}.`;
+    renderIdeas();
+    renderDetail();
+    renderBoards();
+  }
+  function spark(){
+    const item = ideas[Math.floor(Math.random() * ideas.length)];
+    const path = sparks[Math.floor(Math.random() * sparks.length)];
+    document.getElementById("sparkText").textContent = `${item.phrase}: imagine this as a ${path}, then ask whether it still points back to the artwork, story, or room that gave it life.`;
+  }
+  function buildAtmosphere(){
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const wrap = document.getElementById("foundryAtmosphere");
+    let html = "";
+    for(let i=0;i<14;i++){
+      html += `<span class="foundry-note" style="--x:${Math.random()*92}%;--y:${Math.random()*88}%;--s:${26+Math.random()*44}px;--r:${Math.random()*30-15}deg;--d:${5+Math.random()*7}s"></span>`;
+    }
+    for(let i=0;i<72;i++){
+      html += `<span class="foundry-spark" style="--x:${Math.random()*100}%;--s:${2+Math.random()*5}px;--d:${9+Math.random()*17}s;--delay:${Math.random()*-24}s;--sway:${Math.random()*170-85}px"></span>`;
+    }
+    wrap.innerHTML = html;
+  }
+  categoryFilter.addEventListener("change",renderIdeas);
+  statusFilter.addEventListener("change",renderIdeas);
+  document.querySelectorAll("[data-mark]").forEach(button => button.addEventListener("click",() => markStatus(button.dataset.mark)));
+  document.getElementById("sparkButton").addEventListener("click",spark);
+  document.getElementById("bringIdeaHome").addEventListener("click",() => {
+    if(window.InkspirationsBringHome) window.InkspirationsBringHome.open(ideaBringHomePayload(ideas[selected]));
+  });
+  fillSelect(categoryFilter,categories);
+  fillSelect(statusFilter,statuses); statusFilter.value = "All";
+  renderIdeas();
+  renderDetail();
+  renderBoards();
+  spark();
+  buildAtmosphere();
+})();
+</script>
+<script src="bring-home.js?v=20260703-gallery-flow"></script>
+<script src="js/rooms.js"></script>
+</body>
+</html>
