@@ -424,14 +424,15 @@ button{border:3px solid var(--espresso);border-radius:999px;background:var(--foa
     };
   }
   function esc(v){return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+  function jsx(v){return esc(v).replace(/\{/g,"&#123;").replace(/\}/g,"&#125;")}
   function codeFor(m,p){
     const c=p.creative;
     if(m==="text") return [c.title,c.tagline,c.description].join("\n");
-    if(m==="json") return JSON.stringify(p,null,2);
-    if(m==="jsx") return `export default function JavaJivePun(){\n  return (\n    <article className="java-jive-pun">\n      <h1>${esc(c.title)}</h1>\n      <p className="tagline">${esc(c.tagline)}</p>\n      <p>${esc(c.description)}</p>\n    </article>\n  );\n}`;
+    if(m==="json") return JSON.stringify({...p,code:{mode:"html",label:"HTML",content:codeFor("html",p)}},null,2);
+    if(m==="jsx") return `export default function JavaJivePun(){\n  return (\n    <article className="java-jive-pun">\n      <h1>${jsx(c.title)}</h1>\n      <p className="tagline">${jsx(c.tagline)}</p>\n      <p className="description">${jsx(c.description)}</p>\n    </article>\n  );\n}`;
     if(m==="css") return `.java-jive-pun{--fluid-blue:#0174F3;text-align:center;font-family:system-ui,sans-serif}\n.java-jive-pun h1{color:var(--fluid-blue);font-weight:900}\n.java-jive-pun .tagline{font-weight:700}`;
-    if(m==="js") return `const javaJiveItem=${JSON.stringify(c,null,2)};\ndocument.querySelector("[data-java-jive-title]").textContent=javaJiveItem.title;`;
-    if(m==="svg") return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200">\n  <rect width="1200" height="1200" fill="#FFF8EB"/>\n  <text x="600" y="560" text-anchor="middle" font-size="82" font-weight="900" fill="#0174F3">${esc(c.title)}</text>\n</svg>`;
+    if(m==="js") return `const javaJiveItem=${JSON.stringify(c,null,2)};\nconst card=document.querySelector(".java-jive-pun");\ncard.querySelector("h1").textContent=javaJiveItem.title;\ncard.querySelector(".tagline").textContent=javaJiveItem.tagline;\ncard.querySelector(".description").textContent=javaJiveItem.description;`;
+    if(m==="svg") return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200">\n  <rect width="1200" height="1200" fill="#FFF8EB"/>\n  <text x="600" y="560" text-anchor="middle" font-family="system-ui, Arial, sans-serif" font-size="${Math.min(82,Math.floor(1700/Math.max(1,c.title.length)))}" font-weight="900" fill="#0174F3">${esc(c.title)}</text>\n</svg>`;
     if(m==="markdown") return `# ${c.title}\n\n**${c.tagline}**\n\n${c.description}\n\nIngredients: ${c.ingredients.join(", ")}`;
     if(m==="csv") return `"title","tagline","description","ingredients"\n"${c.title.replace(/"/g,'""')}","${c.tagline.replace(/"/g,'""')}","${c.description.replace(/"/g,'""')}","${c.ingredients.join(" + ").replace(/"/g,'""')}"`;
     if(m==="spitter") return JSON.stringify({protocol:"JFS-SPITTER-PACK/1.0",stardate:p.stardate,ready_item:{verbage:{title:c.title,tagline:c.tagline,description:c.description},ingredients:c.ingredients,layout:{preserve_line_breaks:true,editable:true}},commerce:null},null,2);
