@@ -163,7 +163,7 @@ if (portfolio.includes(START) && portfolio.includes(END)) {
 fs.writeFileSync(portfolioPath, portfolio);
 
 const lastmod = "2026-08-10";
-const publicPages = ["", "portfolio.html", "portfolio-gallery.html", "pricing.html", "studio-resources.html"];
+const publicPages = ["", "portfolio.html", "portfolio-gallery.html", "pricing.html", "studio-resources.html", "command-center-showcase.html"];
 const sitemapUrls = [
   ...publicPages.map((page, index) => `  <url><loc>${baseUrl}/${page}</loc><lastmod>${lastmod}</lastmod><changefreq>${index < 3 ? "weekly" : "monthly"}</changefreq><priority>${index === 0 ? "1.0" : index < 3 ? "0.9" : "0.6"}</priority></url>`),
   ...entries.map((work) => `  <url><loc>${baseUrl}/artwork/${work.slug}.html</loc><lastmod>${lastmod}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`)
