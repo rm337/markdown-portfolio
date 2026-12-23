@@ -13,8 +13,10 @@
   ].map(([id, picture, name, line]) => `<a href="${id === here ? "#enter" : urls[id]}">${picture}<span class="door-x"><strong>${name}</strong><span>${line}</span></span></a>`).join("");
   document.head.insertAdjacentHTML("beforeend", `<style>${css}</style>`);
   script.insertAdjacentHTML("afterend", `<nav class="isw" aria-label="Robert Marleton\u2019s three sites">${tabs}</nav><section class="door" aria-labelledby="door-title"><h2 id="door-title">Pick where to go.</h2><div class="door-g">${panels}</div></section>`);
-  const venmo = document.createElement("script");
-  venmo.src = "https://oceanofink.com/shared/venmo.js";
-  venmo.dataset.site = here;
-  document.head.append(venmo);
+  for (const file of ["extras", "venmo"]) {
+    const part = document.createElement("script");
+    part.src = `https://oceanofink.com/shared/${file}.js`;
+    part.dataset.site = here;
+    document.head.append(part);
+  }
 })();
