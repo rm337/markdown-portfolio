@@ -233,6 +233,17 @@ button{border:3px solid var(--espresso);border-radius:999px;background:var(--foa
   </div>
 </section>
 
+<div class="bearista" id="bearista" role="status" aria-live="polite" aria-label="BeArista coffee suggestion">
+  <div class="bearista-top">
+    <div class="bearista-name">BeArista™ ☕</div>
+    <button class="bearista-close" id="bearistaClose" type="button" aria-label="Dismiss BeArista">×</button>
+  </div>
+  <div class="bearista-message" id="bearistaMessage"></div>
+  <div class="bearista-actions">
+    <button class="bearista-primary" id="bearistaJive" type="button">JIVE WITH ME</button>
+    <button class="bearista-later" id="bearistaLater" type="button">MAYBE LATER</button>
+  </div>
+</div>
 <script>
 (function(){
   const $=id=>document.getElementById(id);
@@ -766,16 +777,5 @@ button{border:3px solid var(--espresso);border-radius:999px;background:var(--foa
 })();
 </script>
 
-<div class="bearista" id="bearista" role="status" aria-live="polite" aria-label="BeArista coffee suggestion">
-  <div class="bearista-top">
-    <div class="bearista-name">BeArista™ ☕</div>
-    <button class="bearista-close" id="bearistaClose" type="button" aria-label="Dismiss BeArista">×</button>
-  </div>
-  <div class="bearista-message" id="bearistaMessage"></div>
-  <div class="bearista-actions">
-    <button class="bearista-primary" id="bearistaJive" type="button">JIVE WITH ME</button>
-    <button class="bearista-later" id="bearistaLater" type="button">MAYBE LATER</button>
-  </div>
-</div>
 </body>
 </html>

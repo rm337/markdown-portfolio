@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inkspirations Studios | Robert Marleton</title>
-  <meta name="description" content="Inkspirations Studios is the creative practice of Robert Marleton, bringing together original artwork, design, photography, writing, and visual storytelling.">
+  <title>Robert Marleton | Original Art, Photography &amp; Prints | Inkspirations Studios</title>
+  <meta name="description" content="Original art, photography and wordplay by Robert Marleton of Inkspirations Studios in Batesville, Arkansas. See the art on your own wall and try free apps.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://oceanofink.com/">
   <meta property="og:type" content="website">
@@ -12,18 +12,19 @@
   <meta property="og:title" content="Inkspirations Studios | Robert Marleton">
   <meta property="og:description" content="Inkspirations Studios is the creative practice of Robert Marleton, bringing together original artwork, design, photography, writing, and visual storytelling.">
   <meta property="og:url" content="https://oceanofink.com/">
-  <meta property="og:image" content="https://rm337.github.io/markdown-portfolio/assets/images/portfolio/Fluid_Soul_Front_Cover_edited.png">
+  <meta property="og:image" content="https://oceanofink.com/assets/images/portfolio/Fluid_Soul_Front_Cover_edited.png">
   <meta property="og:image:width" content="1080"><meta property="og:image:height" content="1080">
   <meta property="og:image:alt" content="Fluid Soul cover artwork by Robert Marleton">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Inkspirations Studios | Robert Marleton">
   <meta name="twitter:description" content="Original artwork, design, photography, writing, and visual storytelling by Robert Marleton.">
-  <meta name="twitter:image" content="https://rm337.github.io/markdown-portfolio/assets/images/portfolio/Fluid_Soul_Front_Cover_edited.png">
+  <meta name="twitter:image" content="https://oceanofink.com/assets/images/portfolio/Fluid_Soul_Front_Cover_edited.png">
   <meta name="twitter:image:alt" content="Fluid Soul cover artwork by Robert Marleton">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Inkspirations Studios","url":"https://rm337.github.io/markdown-portfolio/"},{"@context":"https://schema.org","@type":"Person","name":"Robert Marleton","url":"https://rm337.github.io/markdown-portfolio/","image":"https://rm337.github.io/markdown-portfolio/assets/images/portfolio/Fluid_Soul_Front_Cover_edited.png"},{"@context":"https://schema.org","@type":"Organization","name":"Inkspirations Studios","url":"https://rm337.github.io/markdown-portfolio/","founder":{"@type":"Person","name":"Robert Marleton"}}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Inkspirations Studios","url":"https://oceanofink.com/"},{"@context":"https://schema.org","@type":"Person","@id":"https://oceanofink.com/#robert","name":"Robert Marleton","jobTitle":"Founder & Creative Director","url":"https://oceanofink.com/","image":"https://oceanofink.com/assets/images/portfolio/Fluid_Soul_Front_Cover_edited.png","address":{"@type":"PostalAddress","addressLocality":"Batesville","addressRegion":"AR","addressCountry":"US"},"sameAs":["https://pixels.com/profiles/inkspirationstudios"]},{"@context":"https://schema.org","@type":"Organization","name":"Inkspirations Studios","url":"https://oceanofink.com/","founder":{"@id":"https://oceanofink.com/#robert"}}]</script>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="accessibility.css?v=20260711-reef">
   <link rel="stylesheet" href="site-nav.css?v=20260722">
+  <link rel="stylesheet" href="try-me.css">
   <style>
     :root {
       --ink: #277fa4;
@@ -521,6 +522,21 @@
       .hero-copy,.feature-visual,.work-card { transform: none !important; }
       .depth-cue::after { animation: none; }
     }
+    .hero:has(.wall-feature) { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: clamp(1.5rem,4vw,4rem); }
+    .hero:has(.wall-feature) .depth-cue { display: none; }
+    .wall-feature { position: relative; z-index: 2; padding: clamp(.8rem,1.4vw,1.15rem); background: rgba(4,24,38,.72); border: 1px solid var(--line); }
+    .wall-feature h2 { margin: 0 0 .7rem; font: 400 clamp(1.5rem,2.3vw,2.2rem) Georgia,serif; }
+    .wall-room { position: relative; display: block; aspect-ratio: 3/2; overflow: hidden; background: #d9d4c9; }
+    .wall-room > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .wall-room > .wall-art { inset: auto; left: 52%; top: 28%; width: auto; height: auto; max-width: 34%; max-height: 44%; transform: translate(-50%,-50%); object-fit: contain; padding: 1.3%; background: #f1ede4; border: 3px solid #202020; box-shadow: 3px 4px 9px rgba(36,28,20,.5); }
+    .wall-picks { display: flex; gap: .55rem; margin: .7rem 0; }
+    .wall-picks button { flex: 1; min-width: 0; padding: 0; aspect-ratio: 4/3; border: 2px solid var(--line); background: none; cursor: pointer; overflow: hidden; }
+    .wall-picks button[aria-pressed="true"] { border-color: var(--paper); }
+    .wall-picks button:focus-visible { outline: 3px solid var(--glow); outline-offset: 2px; }
+    .wall-picks img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .wall-feature .btn { width: 100%; }
+    @media (max-width: 900px) { .hero:has(.wall-feature) { grid-template-columns: minmax(0,1fr); } }
+
   </style>
 </head>
 <body>
@@ -531,6 +547,7 @@
   <nav class="nav" aria-label="Primary navigation">
     <a class="brand" href="#top">Inkspirations Studios</a>
     <div class="nav-links">
+      <a href="#try-me">Try Me</a>
       <a href="#selected-work">Selected Work</a>
       <a href="pricing.html">Shop My Art</a>
       <a href="studio-resources.html">Studio Resources</a>
@@ -559,8 +576,38 @@
           <a class="btn" href="portfolio.html">View Portfolio</a>
         </div>
       </div>
+      <aside class="wall-feature" aria-labelledby="wall-title">
+        <h2 id="wall-title">See the art on your own wall</h2>
+        <a class="wall-room" id="wallRoom" href="wall-studio/index.html?artwork=Open+Road&amp;image=assets%2Fimages%2Fportfolio%2Fapproved-photography%2Fopen-road.jpg" aria-label="Open Wall Studio with Open Road">
+          <img src="assets/images/wall-feature/room.jpg" alt="Living room with a blue sofa" width="1100" height="733">
+          <img class="wall-art" id="wallArt" src="assets/images/wall-feature/open-road.jpg" alt="Open Road framed on a living room wall">
+        </a>
+        <div class="wall-picks" role="group" aria-label="Choose a picture for the wall">
+          <button type="button" aria-pressed="true" aria-label="Open Road" data-link="wall-studio/index.html?artwork=Open+Road&amp;image=assets%2Fimages%2Fportfolio%2Fapproved-photography%2Fopen-road.jpg"><img src="assets/images/wall-feature/open-road.jpg" alt="Open Road"></button>
+          <button type="button" aria-pressed="false" aria-label="Electric Bloom" data-link="wall-studio/index.html?artwork=Electric+Bloom&amp;image=assets%2Fimages%2Fportfolio%2Fapproved-artwork%2Felectric-bloom.jpg"><img src="assets/images/wall-feature/electric-bloom.jpg" alt="Electric Bloom"></button>
+          <button type="button" aria-pressed="false" aria-label="Water in Flight" data-link="wall-studio/index.html?artwork=Water+in+Flight&amp;image=assets%2Fimages%2Fportfolio%2Fapproved-photography%2Fwater-in-flight.jpg"><img src="assets/images/wall-feature/water-in-flight.jpg" alt="Water in Flight"></button>
+          <button type="button" aria-pressed="false" aria-label="The Shadows of Time" data-link="wall-studio/index.html?artwork=The+Shadows+of+Time&amp;image=assets%2Fimages%2Fportfolio%2Fapproved-artwork%2Fthe-shadows-of-time.jpg"><img src="assets/images/wall-feature/the-shadows-of-time.jpg" alt="The Shadows of Time"></button>
+        </div>
+        <a class="btn primary" id="wallOpen" href="wall-studio/index.html?artwork=Open+Road&amp;image=assets%2Fimages%2Fportfolio%2Fapproved-photography%2Fopen-road.jpg">Try It on Your Wall</a>
+      </aside>
       <div class="depth-cue" aria-hidden="true">Enter the studio</div>
     </header>
+
+    <section class="try" id="try-me" aria-labelledby="try-title">
+      <h2 id="try-title">Try me.</h2>
+      <p class="try-lead">Play with something from the studio right now. Nothing to install and no account needed.</p>
+      <div class="try-grid">
+        <a class="try-card" href="java-jive/index.html" data-pop="app"><img src="assets/images/try-me/app-java-jive.jpg" alt="Java Jive™ preview" width="640" height="360" loading="lazy" decoding="async"><span class="try-copy"><strong>Java Jive™</strong><span>Name a coffee flavor. Get fresh wordplay.</span><em>Try me</em></span></a>
+        <a class="try-card" href="double-taker.html" data-pop="app"><img src="assets/images/try-me/app-double-taker.jpg" alt="The Double-Taker preview" width="640" height="360" loading="lazy" decoding="async"><span class="try-copy"><strong>The Double-Taker</strong><span>Type a phrase and see it a second way.</span><em>Try me</em></span></a>
+        <a class="try-card" href="tshirt-machine.html" data-pop="app"><img src="assets/images/try-me/app-tshirt-machine.jpg" alt="Spit-Out T-Shirt Machine preview" width="640" height="360" loading="lazy" decoding="async"><span class="try-copy"><strong>Spit-Out T-Shirt Machine</strong><span>One thought in, three shirt ideas out.</span><em>Try me</em></span></a>
+        <a class="try-card" href="kick-the-ai.html" data-pop="app"><img src="assets/images/try-me/app-kick-the-ai.jpg" alt="Kick the AI™ preview" width="640" height="360" loading="lazy" decoding="async"><span class="try-copy"><strong>Kick the AI™</strong><span>Vent, then get a cleaner instruction back.</span><em>Try me</em></span></a>
+        <a class="try-card" href="try-me-demos/java-jive-infinite-zoom.html" data-pop="demo"><img src="assets/images/try-me/java-jive-infinite-zoom.jpg" alt="Java Jive preview" width="640" height="360" loading="lazy" decoding="async"><span class="try-copy"><strong>Java Jive</strong><span>Infinite Zoom</span><em>Play the demo</em></span></a>
+        <a class="try-card" href="try-me-demos/fluid-soul-mandala.html" data-pop="demo"><img src="assets/images/try-me/fluid-soul-mandala.jpg" alt="Fluid Soul preview" width="640" height="360" loading="lazy" decoding="async"><span class="try-copy"><strong>Fluid Soul</strong><span>Lettering Mandala</span><em>Play the demo</em></span></a>
+        <a class="try-card" href="try-me-demos/know-no-ambigram.html" data-pop="demo"><img src="assets/images/try-me/know-no-ambigram.jpg" alt="Now / Won preview" width="640" height="360" loading="lazy" decoding="async"><span class="try-copy"><strong>Now / Won</strong><span>Mirror Puzzle</span><em>Play the demo</em></span></a>
+        <a class="try-card" href="try-me-demos/release-light-shadow.html" data-pop="demo"><img src="assets/images/try-me/release-light-shadow.jpg" alt="Release preview" width="640" height="360" loading="lazy" decoding="async"><span class="try-copy"><strong>Release</strong><span>Light &amp; Shadow</span><em>Play the demo</em></span></a>
+      </div>
+      <a class="try-more" href="try-me.html">See All 32 to Try</a>
+    </section>
 
     <section class="statement" id="about" aria-labelledby="statement-title" data-reveal>
       <h2 id="statement-title">Art first. Technology behind the curtain.</h2>
@@ -655,6 +702,20 @@
     <a href="#top">Return to Top</a>
   </footer>
 
+  <script>
+    (() => {
+      const art = document.getElementById('wallArt'), room = document.getElementById('wallRoom'), open = document.getElementById('wallOpen');
+      const buttons = [...document.querySelectorAll('.wall-picks button')];
+      for (const button of buttons) button.addEventListener('click', () => {
+        const title = button.getAttribute('aria-label');
+        buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+        art.src = button.querySelector('img').src;
+        art.alt = title + ' framed on a living room wall';
+        room.href = open.href = button.dataset.link;
+        room.setAttribute('aria-label', 'Open Wall Studio with ' + title);
+      });
+    })();
+  </script>
   <script>
     (() => {
       const underwaterStill = document.querySelector('.underwater-still');
@@ -794,5 +855,6 @@
   </script>
   <script src="site-nav.js?v=20260731b" defer></script>
   <script src="js/site-measurement.js?v=20260807" defer></script>
+  <script src="js/try-me.js" defer></script>
 </body>
 </html>

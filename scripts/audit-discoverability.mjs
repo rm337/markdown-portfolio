@@ -4,7 +4,7 @@ import path from "node:path";
 const root = path.resolve(import.meta.dirname, "..");
 const errors = [];
 const warnings = [];
-const baseUrl = "https://rm337.github.io/markdown-portfolio/";
+const baseUrl = "https://oceanofink.com/";
 const primaryPages = ["index.html", "portfolio.html", "portfolio-gallery.html", "pricing.html"];
 const artworkPages = fs.readdirSync(path.join(root, "artwork")).filter(file => file.endsWith(".html")).map(file => `artwork/${file}`);
 

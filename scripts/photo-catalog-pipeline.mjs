@@ -213,15 +213,16 @@ export async function reconcileIndex({ indexPath, reviewPath = defaultReview, ma
 export function syncPortfolioData(portfolio, manifest) {
   const published = (manifest.items || []).filter((item) => item.publicationStatus === "published").map(validatePublicRecord);
   const works = portfolio.works || [];
-  const firstPhoto = works.findIndex(isPhotography);
+  const firstPhoto = works.findIndex(isPhotography), priceById = new Map(works.filter((work) => work.id && work.price).map((work) => [work.id, work.price]));
+  const thumbById = new Map(works.filter((work) => work.id && work.thumb && work.thumb !== work.src).map((work) => [work.id, work.thumb]));
   const nonPhotos = works.filter((work) => !isPhotography(work));
   const photoWorks = published.map((item) => ({
     id: item.id, type: "Photography", medium: item.medium, title: item.title, category: item.category, year: item.year,
     collection: item.pixelsUrl ? "Available on Pixels" : "Photography",
-    src: item.image, thumb: item.image, printUrl: item.pixelsUrl || undefined, printHref: item.pixelsUrl || undefined,
+    src: item.image, thumb: thumbById.get(item.id) || item.image, printUrl: item.pixelsUrl || undefined, printHref: item.pixelsUrl || undefined,
     printAvailable: Boolean(item.pixelsUrl), originalAvailable: false, inquiryType: item.pixelsUrl ? "prints" : "photography",
     status: item.pixelsUrl ? "Available on Pixels" : "Published", source: item.pixelsUrl ? "pixels" : "approved-photography",
-    alt: item.alt, featured: Boolean(item.featured), desc: item.description
+    alt: item.alt, featured: Boolean(item.featured), desc: item.description, ...(priceById.has(item.id) && !item.pixelsUrl ? { price: priceById.get(item.id) } : {})
   }));
   const insertAt = firstPhoto < 0 ? nonPhotos.length : Math.min(firstPhoto, nonPhotos.length);
   nonPhotos.splice(insertAt, 0, ...photoWorks);

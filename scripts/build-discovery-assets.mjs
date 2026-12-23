@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
-const baseUrl = "https://rm337.github.io/markdown-portfolio";
+const baseUrl = "https://oceanofink.com";
 const catalogPath = path.join(root, "portfolio.json");
 const galleryCatalogPath = path.join(root, "data", "portfolio-gallery.json");
 const artworkDir = path.join(root, "artwork");
@@ -73,6 +73,8 @@ for (const [index, work] of entries.entries()) {
   const providerParams = new URLSearchParams({ artwork: work.title, image: work.src });
   if (work.printAvailable && work.printUrl) providerParams.set("pixels", work.printUrl);
   const purchaseAction = `<a class="primary" href="../pricing.html?${escapeHtml(providerParams.toString())}#production-stores">Choose Print Provider</a>`;
+  // Flat, printable work can be previewed on a wall; wood pieces and brand marks are left out.
+  const wallAction = /wood|burned|brand mark|identity/i.test(work.type || "") ? "" : `<a href="../wall-studio/index.html?${escapeHtml(new URLSearchParams({ artwork: work.title, image: work.src }).toString())}">See It on Your Wall</a>`;
   const schema = {
     "@context": "https://schema.org",
     "@type": "VisualArtwork",
@@ -83,7 +85,12 @@ for (const [index, work] of entries.entries()) {
       contentUrl: imageUrl,
       width: work.dimensions.width,
       height: work.dimensions.height,
-      caption: `${work.title} by Robert Marleton`
+      caption: `${work.title} by Robert Marleton`,
+      creator: { "@type": "Person", name: "Robert Marleton" },
+      creditText: "Robert Marleton / Inkspirations Studios",
+      copyrightNotice: "© Robert Marleton. All rights reserved.",
+      license: `${baseUrl}/pricing.html#pricing`,
+      acquireLicensePage: `${baseUrl}/pricing.html#order-builder`
     },
     artMedium: work.medium,
     artform: work.type,
@@ -133,7 +140,7 @@ for (const [index, work] of entries.entries()) {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../portfolio.html">Gallery</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHtml(work.title)}</span></nav>
     <article class="artwork-layout">
       <figure><img src="../${escapeHtml(work.src)}" alt="${escapeHtml(work.alt)}" width="${work.dimensions.width}" height="${work.dimensions.height}" decoding="async" fetchpriority="high"><figcaption>${escapeHtml(work.title)} &middot; ${escapeHtml(work.medium)}</figcaption></figure>
-      <div class="artwork-copy"><p class="eyebrow">${escapeHtml(work.collection || work.category)}</p><h1>${escapeHtml(work.title)}</h1><p class="description">${escapeHtml(description)}</p><dl><div><dt>Artist</dt><dd>Robert Marleton</dd></div><div><dt>Medium</dt><dd>${escapeHtml(work.medium)}</dd></div><div><dt>Type</dt><dd>${escapeHtml(work.type)}</dd></div><div><dt>Status</dt><dd>${escapeHtml(work.status || work.availability || "Portfolio Only")}</dd></div></dl><div class="actions">${purchaseAction}<a href="../portfolio.html">Return to the Gallery</a></div></div>
+      <div class="artwork-copy"><p class="eyebrow">${escapeHtml(work.collection || work.category)}</p><h1>${escapeHtml(work.title)}</h1><p class="description">${escapeHtml(description)}</p><dl><div><dt>Artist</dt><dd>Robert Marleton</dd></div><div><dt>Medium</dt><dd>${escapeHtml(work.medium)}</dd></div><div><dt>Type</dt><dd>${escapeHtml(work.type)}</dd></div><div><dt>Status</dt><dd>${escapeHtml(work.status || work.availability || "Portfolio Only")}</dd></div>${work.price && work.source !== "pixels" ? `<div><dt>Price</dt><dd>${escapeHtml(work.price)}</dd></div>` : ""}</dl><div class="actions">${purchaseAction}${wallAction}<a href="../portfolio.html">Return to the Gallery</a></div></div>
     </article>
     <nav class="artwork-nav" aria-label="More artwork"><a href="${previous.slug}.html"><span>Previous artwork</span><strong>${escapeHtml(previous.title)}</strong></a><a href="${next.slug}.html"><span>Next artwork</span><strong>${escapeHtml(next.title)}</strong></a></nav>
   </main>
@@ -162,8 +169,9 @@ if (portfolio.includes(START) && portfolio.includes(END)) {
 }
 fs.writeFileSync(portfolioPath, portfolio);
 
-const lastmod = "2026-08-10";
-const publicPages = ["", "portfolio.html", "portfolio-gallery.html", "pricing.html", "studio-resources.html", "command-center-showcase.html"];
+const lastmod = "2026-12-23";
+// Art, photography, apps and studio pages only; store pages are left out on purpose.
+const publicPages = ["","portfolio.html","photography.html","try-me.html","wall-studio/index.html","portfolio-gallery.html","coasters-tiles.html","java-jive/","double-taker.html","tshirt-machine.html","kick-the-ai.html","ocean-of-ink.html","water-room.html","rooms.html","robertisms.html","inksults.html","studio-resources.html","command-center-showcase.html","resume.html"];
 const sitemapUrls = [
   ...publicPages.map((page, index) => `  <url><loc>${baseUrl}/${page}</loc><lastmod>${lastmod}</lastmod><changefreq>${index < 3 ? "weekly" : "monthly"}</changefreq><priority>${index === 0 ? "1.0" : index < 3 ? "0.9" : "0.6"}</priority></url>`),
   ...entries.map((work) => `  <url><loc>${baseUrl}/artwork/${work.slug}.html</loc><lastmod>${lastmod}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`)

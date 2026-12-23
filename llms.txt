@@ -2,9 +2,9 @@
 
 AI-readable access file for ChatGPT and other assistants.
 
-Public homepage: https://rm337.github.io/markdown-portfolio/
-Artwork gallery: https://rm337.github.io/markdown-portfolio/portfolio.html#portfolio
-Public room threshold: https://rm337.github.io/markdown-portfolio/rooms.html
+Public homepage: https://oceanofink.com/
+Artwork gallery: https://oceanofink.com/portfolio.html#portfolio
+Public room threshold: https://oceanofink.com/rooms.html
 Artist: Robert Marleton
 Studio: Inkspirations Studios
 Focus: digital artwork, hand-lettering, ocean-inspired creative systems, writing, music rooms, functional art experiments, and interactive studio environments.

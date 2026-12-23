@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1927">
+<title>See Art on Your Wall, Free | Wall Studio by Inkspirations Studios</title>
+<meta name="description" content="See art on your own wall before you buy. Upload a photo of your room, pick a frame and move the art. Free, private and no account needed.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<style>
+:root{color-scheme:light;--blue:#0174f3;--ink:#162438;--muted:#637080;--border:#e1e5ea;--bg:#f1f3f6;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button,input[type=file],input[type=range],input[type=color]{cursor:pointer}button{color:inherit}button:focus-visible,input:focus-visible{outline:3px solid #62a8f5;outline-offset:3px}header{background:#0e1927;color:white;padding:16px max(20px,calc((100vw - 1360px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}header .brand{font-size:10px;text-transform:uppercase;font-weight:700;letter-spacing:.2em;color:#9bcaff}h1{font-size:28px;letter-spacing:-.05em;line-height:1.1;margin:4px 0}header p{font-size:12px;color:#c2cbd7;margin:0}.privacy{font-size:12px;color:#c2cbd7;text-align:right}.workspace{max-width:1400px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 375px;gap:20px;padding:20px;align-items:start}.card{background:white;border:1px solid var(--border);border-radius:18px;box-shadow:0 10px 32px #16243809;min-width:0}.preview{position:sticky;top:16px;overflow:hidden}.preview-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;gap:12px}.preview-top h2,.panel h2{font-size:15px;margin:0;letter-spacing:-.02em}.preview-top span{color:var(--muted);font-size:12px}.stage{background:#1c2733;padding:9px;display:flex;justify-content:center;align-items:center;min-height:0;overflow:hidden}.stage canvas{display:block;max-width:100%;width:auto;margin:auto;height:auto;max-height:calc(100vh - 260px);touch-action:none;cursor:grab;object-fit:contain}.stage canvas:active{cursor:grabbing}.preview-bottom{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}.preview-bottom p{margin:0;font-size:12px;color:var(--muted)}.primary,.secondary{border-radius:10px;padding:11px 15px;border:1px solid var(--border);font-weight:650;min-height:44px;background:white;white-space:nowrap}.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.secondary:hover,.swatch:hover,.room-option:hover{background:#eef5ff}.panel{padding:16px}.panel h2{margin-bottom:8px}.filegroup{padding:0 0 15px;border-bottom:1px solid var(--border);display:grid;gap:12px}.filegroup label{font-weight:700;font-size:13px;display:block;margin-bottom:5px}.filegroup input[type=file]{display:block;width:100%;min-height:46px;font-size:13px;color:var(--muted);border:1px solid var(--border);border-radius:10px;background:#f8fafd;padding:4px}.filegroup input::file-selector-button{font:inherit;font-weight:650;color:#005dbf;background:#e6f1ff;border:0;border-radius:7px;padding:10px 12px;margin-right:8px;cursor:pointer}.file-desc{font-size:12px;color:var(--muted);margin:5px 0 0;overflow-wrap:anywhere}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#eef1f5;border-radius:11px;padding:5px;margin:15px 0}.tabs button{background:transparent;border:0;color:var(--muted);min-height:42px;border-radius:8px;font-weight:650}.tabs button[aria-selected=true]{background:white;color:var(--ink);box-shadow:0 2px 5px #17233910}.panel-section[hidden]{display:none}.roomgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.room-option{background:white;border:1px solid var(--border);border-radius:10px;overflow:hidden;text-align:left;padding:4px;min-width:0}.room-option[aria-pressed=true],.swatch[aria-pressed=true]{border:2px solid var(--blue);box-shadow:0 0 0 2px #0174f322}.room-img{aspect-ratio:1.5;border-radius:6px;background:url('rooms.jpg') no-repeat;background-size:200% 200%;background-position:var(--pos);display:block}.room-img.full-photo{background-size:cover;background-position:center}.room-option .room-label{font-size:12px;display:block;padding:5px 3px;font-weight:650}.row-controls{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.row-controls button{flex:1}.subheading{font-size:13px;font-weight:700;margin:15px 0 8px}.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.swatch{display:flex;align-items:center;flex-direction:column;gap:4px;padding:6px 2px 5px;border:1px solid var(--border);background:white;border-radius:9px;font-size:10px;min-width:0;min-height:59px}.swatch i{width:30px;height:26px;border-radius:5px;background:var(--c);border:1px solid #0002;display:block}.custom-color{display:flex;align-items:center;gap:8px;margin:10px 0}.custom-color input{width:50px;height:42px;border:1px solid var(--border);padding:3px;border-radius:8px;background:white}.custom-color label{font-size:13px}.control{margin:15px 0}.control-line{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:650}.control output{font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}.control input[type=range]{width:100%;height:30px;accent-color:var(--blue);margin:2px 0 0}.hint{font-size:12px;color:var(--muted);margin:7px 0}.status{font-size:12px;color:#075c44;min-height:18px;margin:7px 0 0}.status.error{color:#ac2323}.room-wall{background:#d6d1c6}.wall-colors[hidden]{display:none}.small-action{background:none;border:0;color:#1769bd;padding:7px 0;font-size:12px;font-weight:650}.wide{width:100%}
+@media(max-width:850px){.workspace{grid-template-columns:minmax(0,1fr) 330px;gap:12px;padding:12px}.panel{padding:12px}.preview-top,.preview-bottom{padding:12px}.preview-bottom{flex-wrap:wrap}}
+@media(max-width:680px){header{padding:12px 15px}header h1{font-size:25px}header p{display:none}.privacy{font-size:10px;max-width:100px}.workspace{display:flex;flex-direction:column;gap:10px;padding:8px}.preview{width:100%;top:0;z-index:5;border-radius:12px;box-shadow:0 5px 14px #0c16231c}.preview-top{padding:8px 12px}.stage{padding:4px}.stage canvas{max-height:33vh;max-width:100%;width:auto}.preview-bottom{padding:8px 12px;flex-wrap:nowrap}.preview-bottom p{font-size:11px}.primary,.secondary{min-height:44px;padding:9px 12px;font-size:13px}.panel{width:100%;padding:12px;border-radius:12px}.tabs button{font-size:13px}.filegroup{gap:10px}.roomgrid{gap:9px}.swatches{gap:7px}.swatch{font-size:11px}.control input[type=range]{height:38px} }
+@media(max-height:500px) and (max-width:680px){.preview{position:relative}.stage canvas{max-height:45vh}}
+
+.workspace{grid-template-areas:"preview upload" "preview controls";grid-template-rows:auto 1fr;gap:14px}
+.preview{grid-area:preview}.artwork-upload{grid-area:upload;padding:18px}.panel{grid-area:controls}
+.upload-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.upload-heading h2{font-size:19px;margin:0;letter-spacing:-.04em}.privacy-note{font-size:10px;color:var(--muted);white-space:nowrap}
+.upload-help{color:var(--muted);margin:6px 0 13px;font-size:13px}
+.upload-button,.room-picker{display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;text-align:center}
+.upload-button{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:12px;min-height:54px;font-size:16px;font-weight:750;padding:13px 12px}
+.upload-button:hover{background:#0064d4}.upload-button:active{background:#005abf}.upload-button,.room-picker{position:relative}.photo-input{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;opacity:0;cursor:pointer;z-index:1}.photo-input:focus-visible{outline:0}
+.artwork-upload:focus-within .upload-button,.custom-room:focus-within .room-picker{outline:2px solid #62a8f5;outline-offset:3px}
+.picker-hint{margin:8px 0 0;color:var(--muted);font-size:11px}.upload-meta{display:flex;align-items:center;justify-content:space-between;gap:12px}.upload-meta .file-desc{min-width:0}
+.status:empty{display:none}.status{min-height:0}
+.custom-room{border-top:1px solid var(--border);padding-top:13px;margin-top:14px}
+.custom-room summary{font-weight:700;cursor:pointer;font-size:14px;padding:4px 0}
+.custom-room .room-picker{min-height:48px;margin-top:10px}.custom-room #moveRoomToArt{margin-top:10px;white-space:normal}
+button:disabled{opacity:.45;cursor:not-allowed}button[hidden],label[hidden]{display:none!important}
+@media(max-width:680px){.workspace{display:flex;flex-direction:column;gap:10px;padding:8px}
+.artwork-upload{width:100%;padding:14px;border-radius:12px;order:0}.preview{position:relative;top:auto;z-index:auto;order:1}
+.panel{order:2}.stage canvas{max-height:46vh;touch-action:none}.upload-button{font-size:16px;min-height:54px}
+.preview-bottom p{font-size:12px}.preview-bottom .primary{flex-shrink:0}.privacy-note{font-size:11px}.upload-help{font-size:14px}
+}
+
+/* Normal touches must scroll the page, even when they start on the preview. */
+.stage canvas{touch-action:pan-y pinch-zoom}
+.stage canvas.move-mode{touch-action:none}
+.preview-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#moveMode{display:none;white-space:nowrap}
+@media (pointer:coarse),(max-width:680px){
+ #moveMode:not([hidden]){display:inline-flex;align-items:center;justify-content:center}
+ #moveMode[aria-pressed=true]{background:#e6f1ff;border-color:var(--blue);color:#005dbf}
+ .preview-bottom{flex-wrap:wrap}
+ .preview-bottom p{flex:1 1 100%}
+ .stage canvas{max-height:36vh;touch-action:pan-y pinch-zoom}
+ .stage canvas.move-mode{touch-action:none}
+ .artwork-upload.has-art .upload-help,.artwork-upload.has-art .picker-hint{display:none}
+ .artwork-upload.has-art .upload-button{margin-top:9px;min-height:46px;padding:8px 12px}
+ .artwork-upload.has-art .upload-meta{margin-top:5px}
+ .artwork-upload.has-art .status{margin-top:4px}
+}
+[hidden]{display:none!important}.gallery-links{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}.gallery-links a,.gallery-links label{display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}header a{color:#9bcaff}.gallery-links input{position:absolute;width:1px;height:1px;opacity:0}.gallery-links label:focus-within{outline:3px solid #62a8f5;outline-offset:3px}</style>
+<link rel="canonical" href="https://oceanofink.com/wall-studio/index.html">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header><div><div class="brand">Inkspirations Studios</div><h1>Wall Studio</h1><p>Visualize art in your own space.</p></div><div class="privacy">Private by design<br><a href="../portfolio.html">Back to the gallery</a></div></header>
+<main class="workspace" data-version="2026-12-21-native-picker">
+<section class="card artwork-upload" id="artworkUpload" aria-label="Artwork upload">
+  <div class="upload-heading"><h2 id="uploadTitle">Choose your artwork</h2><span class="privacy-note">Only on your device</span></div>
+  <p class="upload-help" id="uploadHelp">Select a photo of your artwork to see it on the wall.</p>
+  <label for="art" class="upload-button"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 5-5 4 4 3-3 6 6"/></svg><span id="artButtonText">Choose artwork photo</span><input type="file" id="art" accept="image/*" class="photo-input" aria-label="Choose artwork photo"></label>
+  <p class="picker-hint">On Android, select Photos, Gallery or Images if your device offers that choice.</p><div class="upload-meta"><p class="file-desc" id="artFile">No artwork selected</p><button type="button" class="small-action" id="clearArt" hidden>Remove</button></div>
+  <div class="gallery-links"><label class="primary" id="wallLabel" hidden>Use a photo of my wall<input type="file" id="ownWall" accept="image/*" aria-label="Use a photo of my wall"></label><a class="secondary" id="orderLink" href="../pricing.html" hidden>Order this print</a></div>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+</section>
+
+<section class="card preview" aria-label="Live room preview">
+  <div class="preview-top"><h2>Live preview</h2><span id="roomName">Warm living room</span></div>
+  <div class="stage"><canvas id="scene" width="1200" height="800" aria-label="Artwork in a room. Use the Position controls to move artwork without dragging."></canvas></div>
+  <div class="preview-bottom"><p id="previewHelp">Choose your artwork to begin.</p><div class="preview-actions"><button type="button" class="secondary" id="moveMode" aria-pressed="false" hidden>Move artwork</button><button class="primary" id="save" disabled>Save image</button></div></div>
+</section>
+<section class="card panel" aria-label="Studio controls">
+  <div class="tabs" role="tablist" aria-label="Editing options">
+    <button type="button" role="tab" aria-selected="true" aria-controls="roomsPanel" id="roomsTab">Rooms</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="framePanel" id="frameTab">Frame</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="positionPanel" id="positionTab">Position</button>
+  </div>
+  <div id="roomsPanel" class="panel-section" role="tabpanel" aria-labelledby="roomsTab">
+    <h2>Choose a room</h2>
+    <div class="roomgrid">
+      <button class="room-option" data-room="0" aria-pressed="true"><span class="room-img full-photo" style="background-image:url('living-room-linen.jpg')"></span><span class="room-label">Warm living room</span></button>
+      <button class="room-option" data-room="4" aria-pressed="false"><span class="room-img full-photo" style="background-image:url('living-room-leather.jpg')"></span><span class="room-label">Leather living room</span></button>
+      <button class="room-option" data-room="1" aria-pressed="false"><span class="room-img" style="--pos:100% 0%"></span><span class="room-label">Stone lounge</span></button>
+      <button class="room-option" data-room="2" aria-pressed="false"><span class="room-img" style="--pos:0% 100%"></span><span class="room-label">Modern office</span></button>
+      <button class="room-option" data-room="3" aria-pressed="false"><span class="room-img" style="--pos:100% 100%"></span><span class="room-label">White gallery</span></button>
+      <button class="room-option" data-room="plain" aria-pressed="false"><span class="room-img room-wall" style="background-image:none"></span><span class="room-label">Color sample wall</span></button>
+    </div>
+    <div class="wall-colors" id="wallColors" hidden>
+      <div class="custom-color"><input type="color" id="wall" value="#d9d4c9"><label for="wall">Sample wall color</label></div>
+      <p class="hint">Color applies to the plain sample wall only. Photos keep their original colors.</p>
+    </div>
+    <details id="roomPhotoSection" class="custom-room">
+      <summary>Use a photo of your own room</summary>
+      <p class="hint">Optional: choose a photo of a room or blank wall, not your artwork.</p>
+      <label for="room" class="secondary room-picker">Choose room photo<input type="file" id="room" accept="image/*" class="photo-input" aria-label="Choose room photo"></label>
+      <p class="file-desc" id="roomFile">No room photo selected</p>
+      <button type="button" class="secondary wide" id="moveRoomToArt" hidden>Use this photo as artwork instead</button>
+    </details>
+    <p class="hint">Your photos are processed on your device and are never sent to a server.</p>
+  </div>
+  <div id="framePanel" class="panel-section" role="tabpanel" aria-labelledby="frameTab" hidden>
+    <h2>Frame finish</h2>
+    <div id="frameSwatches" class="swatches">
+      <button class="swatch" data-color="#202020" aria-pressed="true"><i style="--c:#202020"></i>Black</button>
+      <button class="swatch" data-color="#f7f5ee" aria-pressed="false"><i style="--c:#f7f5ee"></i>White</button>
+      <button class="swatch" data-color="#c3a074" aria-pressed="false"><i style="--c:#c3a074"></i>Oak</button>
+      <button class="swatch" data-color="#67402b" aria-pressed="false"><i style="--c:#67402b"></i>Walnut</button>
+      <button class="swatch" data-color="#b89550" aria-pressed="false"><i style="--c:#b89550"></i>Gold</button>
+      <button class="swatch" data-color="#a5aab1" aria-pressed="false"><i style="--c:#a5aab1"></i>Silver</button>
+      <button class="swatch" data-color="#0174f3" aria-pressed="false"><i style="--c:#0174f3"></i>Blue</button>
+      <button class="swatch" data-color="none" aria-pressed="false"><i style="--c:linear-gradient(135deg,#fff 46%,#df6b5b 47%,#df6b5b 53%,#fff 54%)"></i>No frame</button>
+    </div>
+    <div class="custom-color"><input id="frame" type="color" value="#202020"><label for="frame">Custom frame color</label></div>
+    <div class="control"><div class="control-line"><label for="width">Frame thickness</label><output id="widthOut">3%</output></div><input type="range" id="width" min="0" max="12" value="3"></div>
+    <div class="control"><div class="control-line"><label for="mat">Mat width</label><output id="matOut">4%</output></div><input type="range" id="mat" min="0" max="18" value="4"></div>
+    <div class="custom-color"><input id="matColor" type="color" value="#f7f4ed"><label for="matColor">Mat color</label></div>
+    <p class="hint">Thickness and mat width are relative to the artwork’s shorter edge.</p>
+  </div>
+  <div id="positionPanel" class="panel-section" role="tabpanel" aria-labelledby="positionTab" hidden>
+    <h2>Size and placement</h2>
+    <div class="control"><div class="control-line"><label for="scale">Artwork size</label><output id="scaleOut">36%</output></div><input type="range" id="scale" min="3" max="80" value="36"></div>
+    <div class="control"><div class="control-line"><label for="angle">Rotation</label><output id="angleOut">0°</output></div><input type="range" id="angle" min="-45" max="45" value="0"></div>
+    <div class="control"><div class="control-line"><label for="horizontal">Horizontal position</label><output id="horizontalOut">52%</output></div><input type="range" id="horizontal" min="0" max="100" step=".5" value="52"></div>
+    <div class="control"><div class="control-line"><label for="vertical">Vertical position</label><output id="verticalOut">35%</output></div><input type="range" id="vertical" min="0" max="100" step=".5" value="35"></div>
+    <div class="row-controls"><button class="primary" id="fit">Auto fit</button><button class="secondary" id="reset">Reset placement</button></div>
+    <p class="hint">Auto fit uses the available wall space and artwork proportions. Lighting and frame shadows adapt automatically. For your own photo, adjust placement as needed.</p>
+  </div>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('scene'),ctx=canvas.getContext('2d');
+const presets=[{name:'Warm living room',x:52,y:29,w:34,photo:'living-room-linen.jpg'},{name:'Stone lounge',x:50,y:34,w:35,crop:1},{name:'Modern office',x:52,y:43,w:38,crop:2},{name:'White gallery',x:50,y:45,w:40,crop:3},{name:'Leather living room',x:53,y:29,w:34,photo:'living-room-leather.jpg'}];
+const livingPhotos=Object.fromEntries(presets.filter(p=>p.photo).map(p=>[p.photo,new Image()]));
+let stock=new Image(), room=null, art=null, mode=0, lastSampleRoom=0, roomFilename="", lastGeometry=null, drag=null; let tokens={room:0,art:0}, touchMove=false, pendingDraw=0;
+const val=id=>Number($(id).value), set=(id,v)=>{$(id).value=v;};
+function status(message,error=false){$('status').textContent=message;$('status').classList.toggle('error',error);}
+function updateOutputs(){for(const id of ['width','mat','scale','angle','horizontal','vertical'])$(id+'Out').textContent=val(id)+(id==='angle'?'°':'%');}
+function pickRoom(m){setMoveMode(false);mode=m;if(m!=='custom')lastSampleRoom=m;document.querySelectorAll('[data-room]').forEach(b=>b.setAttribute('aria-pressed',String(String(b.dataset.room)===String(mode))));$('wallColors').hidden=mode!=='plain';$('roomName').textContent=mode==='custom'?'Your room photo':mode==='plain'?'Color sample wall':presets[mode].name;autoFit();}
+const imageWidth=im=>im.naturalWidth||im.width, imageHeight=im=>im.naturalHeight||im.height;
+function releasePhoto(im){if(im&&typeof im.close==='function')im.close();else if(im instanceof HTMLCanvasElement){im.width=1;im.height=1;}}
+function queueDraw(){updateOutputs();if(!pendingDraw){pendingDraw=requestAnimationFrame(()=>{pendingDraw=0;draw();});}}
+function setMoveMode(enabled){touchMove=Boolean(enabled&&art);drag=null;canvas.classList.toggle('move-mode',touchMove);$('moveMode').setAttribute('aria-pressed',String(touchMove));$('moveMode').textContent=touchMove?'Done moving':'Move artwork';$('previewHelp').textContent=art?(touchMove?'Drag your artwork, then tap Done moving.':(matchMedia('(pointer:coarse)').matches?'Scroll to edit. Tap Move artwork to drag it.':'Drag artwork to move it.')):'Choose your artwork to begin.';}
+function dimensions(){if(mode==='custom'&&room){let s=Math.min(1400/imageWidth(room),1100/imageHeight(room),1);return [Math.max(1,Math.round(imageWidth(room)*s)),Math.max(1,Math.round(imageHeight(room)*s))];}return [1200,800];}
+function geometry(W,H){const ar=art?imageWidth(art)/imageHeight(art):1.42;let w=W*val('scale')/100,h=w/ar;const cap=H*.87;if(h>cap){w*=cap/h;h=cap;}const unit=Math.min(w,h)/100,f=unit*val('width'),m=unit*val('mat');return {x:W*val('horizontal')/100,y:H*val('vertical')/100,w,h,f,m,theta:val('angle')*Math.PI/180};}
+// Each photograph has its own wall-plane and illumination calibration.
+// Positive shadow X = light from the left; negative = light from the right.
+const sceneLight=[
+ {dx:1,dy:.55,warm:.13,exposure:.86,depth:.009,slant:.005,taper:.014,cap:.39},
+ {dx:-.22,dy:1,warm:.19,exposure:.92,depth:.008,slant:0,taper:.007,cap:.42},
+ {dx:1,dy:.42,warm:.02,exposure:.72,depth:.011,slant:.012,taper:.022,cap:.46},
+ {dx:0,dy:1,warm:.02,exposure:.96,depth:.006,slant:0,taper:0,cap:.46},
+ {dx:-1,dy:.48,warm:.17,exposure:.87,depth:.009,slant:-.004,taper:-.012,cap:.40}
+];
+const sampling=document.createElement('canvas');sampling.width=48;sampling.height=32;
+const sc=sampling.getContext('2d',{willReadFrequently:true});
+const mounting=document.createElement('canvas'),mc=mounting.getContext('2d');
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+const shade=(base,k,warm=0)=>'rgb('+base.map((v,i)=>Math.round(clamp(v*k*(1+warm*[.12,.01,-.14][i]),0,255))).join(',')+')';
+function roomLighting(q,W,H){
+  sc.drawImage(canvas,0,0,48,32);
+  const bytes=sc.getImageData(0,0,48,32).data;
+  function sample(px,py){
+    const cx=clamp(Math.round(px/W*47),1,46),cy=clamp(Math.round(py/H*31),1,30),sum=[0,0,0];
+    for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){let n=((cy+j)*48+cx+i)*4;for(let c=0;c<3;c++)sum[c]+=bytes[n+c]/9;}
+    return sum;
+  }
+  const gap=q.w*.5+q.f+q.m+W*.024, a=sample(q.x-gap,q.y),b=sample(q.x+gap,q.y);
+  const luminance=c=>.2126*c[0]+.7152*c[1]+.0722*c[2];
+  const preset=typeof mode==='number'?sceneLight[mode]:null;
+  const delta=(luminance(a)-luminance(b))/255;
+  const warmth=clamp(((a[0]+b[0])-(a[2]+b[2]))/510,-.28,.28);
+  return preset?{...preset,gradient:clamp(delta,-.18,.18)}:
+    {dx:clamp(delta*6,-1,1),dy:.8,warm:mode==='plain'?0:warmth,exposure:mode==='plain'?.96:clamp(.73+(luminance(a)+luminance(b))/510*.23,.73,.96),depth:.008,slant:0,taper:0,gradient:mode==='plain'?0:clamp(delta,-.18,.18)};
+}
+function polygon(c,points){c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();}
+function rectGradient(c,x,y,w,h,stops,reverse=false){const g=c.createLinearGradient(x,y,x+w*(reverse?-1:1),y+h*.75);stops.forEach(([a,b])=>g.addColorStop(a,b));return g;}
+function renderMounted(q,W,H){
+  const L=roomLighting(q,W,H), {x,y,w,h,f,m,theta}=q;
+  const outer=f+m,ow=w+2*outer,oh=h+2*outer;
+  const depth=clamp(Math.min(ow,oh)*L.depth,1.5,5), side=depth*(L.dx>=0?.55:-.55);
+  const left=-ow/2,top=-oh/2;
+  // Render into a temporary mounting layer: the uploaded artwork is read only.
+  const mw=Math.max(2,Math.ceil(ow)),mh=Math.max(2,Math.ceil(oh));
+  if(mounting.width!==mw||mounting.height!==mh){mounting.width=mw;mounting.height=mh;}
+  mc.setTransform(1,0,0,1,0,0);mc.clearRect(0,0,mw,mh);mc.scale(mw/ow,mh/oh);
+  const base=rgb($('frame').value), mat=rgb($('matColor').value), e=L.exposure;
+  if(f>0){
+    // Four individually lit mitered moulding surfaces and narrow inner bevel.
+    const k=L.dx>=0?1:-1;
+    const faces=[
+      {p:[[0,0],[ow,0],[ow-f,f],[f,f]],s:1.13},
+      {p:[[0,0],[f,f],[f,oh-f],[0,oh]],s:k>0?1.16:.79},
+      {p:[[ow,0],[ow,oh],[ow-f,oh-f],[ow-f,f]],s:k>0?.79:1.16},
+      {p:[[0,oh],[f,oh-f],[ow-f,oh-f],[ow,oh]],s:.72}];
+    for(const face of faces){polygon(mc,face.p);mc.fillStyle=rectGradient(mc,0,0,ow,oh,[[0,shade(base,face.s*e*1.06,L.warm)],[1,shade(base,face.s*e*.93,L.warm)]]);mc.fill();}
+    mc.strokeStyle=shade(base,1.35*e,L.warm);mc.lineWidth=Math.max(.45,f*.1);mc.strokeRect(f*.15,f*.15,ow-f*.3,oh-f*.3);
+    mc.strokeStyle='rgba(15,13,11,.48)';mc.lineWidth=Math.max(.5,f*.15);mc.strokeRect(f*.90,f*.90,ow-f*1.8,oh-f*1.8);
+  }
+  if(m>0){
+    mc.fillStyle=rectGradient(mc,f,f,ow-2*f,oh-2*f,[[0,shade(mat,e*1.04,L.warm)],[.58,shade(mat,e,L.warm)],[1,shade(mat,e*.94,L.warm)]]);
+    mc.fillRect(f,f,ow-2*f,oh-2*f);
+    mc.fillStyle='rgba(29,24,19,.18)';mc.fillRect(outer-1,outer-1,w+2,h+2);
+  }
+  // Backing supports artwork with transparency. The original pixels are never rewritten.
+  mc.fillStyle=shade([248,246,242],1,L.warm);mc.fillRect(outer,outer,w,h);
+  mc.imageSmoothingQuality='high';mc.drawImage(art,outer,outer,w,h);
+  mc.save();mc.beginPath();mc.rect(outer,outer,w,h);mc.clip();
+  // A low-opacity, neutral-warm illumination pass, not a filter on the uploaded file.
+  const warm=L.warm;
+  mc.globalCompositeOperation='multiply';
+  mc.fillStyle=rectGradient(mc,outer,outer,w,h,[
+    [0,shade([255,255,255],clamp(e+L.gradient*.38,.68,1),warm)],
+    [1,shade([255,255,255],clamp(e-L.gradient*.38,.68,1),warm)]]);
+  mc.fillRect(outer,outer,w,h);
+  mc.globalCompositeOperation='source-over';
+  const light=mc.createLinearGradient(L.dx>=0?outer:outer+w,outer,L.dx>=0?outer+w:outer,outer+h);
+  light.addColorStop(0,'rgba(255,246,226,.045)');light.addColorStop(1,'rgba(255,246,226,0)');
+  mc.fillStyle=light;mc.fillRect(outer,outer,w,h);
+  // Mat and frame cast a narrow recess shadow on the print.
+  if(outer>0){let edge=Math.max(1,Math.min(4,outer*.14));const g=mc.createLinearGradient(0,outer,0,outer+edge);g.addColorStop(0,'rgba(16,12,9,.23)');g.addColorStop(1,'rgba(16,12,9,0)');mc.fillStyle=g;mc.fillRect(outer,outer,w,edge);const v=mc.createLinearGradient(outer,0,outer+edge,0);v.addColorStop(0,'rgba(16,12,9,.16)');v.addColorStop(1,'rgba(16,12,9,0)');mc.fillStyle=v;mc.fillRect(outer,outer,edge,h);}
+  mc.restore();
+  // Match the photographed wall plane; interpolate horizontal strips for slight trapezoidal perspective.
+  const project=(u,v)=>[u*(1+L.taper*v/oh)+L.slant*v,v];
+  const corners=[project(left,top),project(-left,top),project(-left,-top),project(left,-top)];
+  ctx.save();ctx.translate(x,y);ctx.rotate(theta);
+  function back(offsetX,offsetY){polygon(ctx,corners.map(([a,b])=>[a+offsetX,b+offsetY]));}
+  // Broad penumbra is separate from tight wall contact shadow. Direction changes with window position.
+  ctx.save();ctx.shadowColor='rgba(36,28,20,.25)';ctx.shadowBlur=Math.max(3,depth*3.2);ctx.shadowOffsetX=L.dx*depth*1.9;ctx.shadowOffsetY=L.dy*depth*2.5;ctx.fillStyle='#514a40';back(side,depth);ctx.fill();ctx.restore();
+  ctx.save();ctx.shadowColor='rgba(18,16,13,.43)';ctx.shadowBlur=Math.max(1.2,depth*.75);ctx.shadowOffsetX=L.dx*depth*.65;ctx.shadowOffsetY=depth*.75;ctx.fillStyle='#39342e';back(side,depth*.6);ctx.fill();ctx.restore();
+  const body=f>0?base:[116,108,96];
+  for(let i=0;i<4;i++){let a=corners[i],b=corners[(i+1)%4];polygon(ctx,[a,b,[b[0]+side,b[1]+depth],[a[0]+side,a[1]+depth]]);ctx.fillStyle=shade(body,e*(i===2?.62:.78),L.warm);ctx.fill();}
+  // Paint the frame face with a continuous, overlapping strip projection to avoid seams.
+  if(!L.taper&&!L.slant)ctx.drawImage(mounting,left,top,ow,oh);
+  else {const n=Math.min(64,mh);for(let i=0;i<n;i++){const v0=top+oh*i/n,v1=top+oh*(i+1)/n,mid=(v0+v1)/2,a=project(left,mid),b=project(-left,mid);const sy=mh*i/n,sh=Math.min(mh-sy,mh/n+1);ctx.drawImage(mounting,0,sy,mw,sh,a[0],v0,b[0]-a[0],Math.min(oh/ n+oh/mh,oh-i*oh/n));}}
+  ctx.restore();
+}
+
+function draw(){if(pendingDraw){cancelAnimationFrame(pendingDraw);pendingDraw=0;}const [W,H]=dimensions();if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H;}
+ctx.fillStyle=$('wall').value;ctx.fillRect(0,0,W,H);
+if(mode==='custom'&&room){ctx.drawImage(room,0,0,W,H);}
+else if(typeof mode==='number'){
+ const p=presets[mode], photo=p.photo?livingPhotos[p.photo]:stock;
+ if(photo.complete&&photo.naturalWidth){
+  if(p.photo){const ratio=W/H,srcRatio=photo.naturalWidth/photo.naturalHeight,sw=srcRatio>ratio?photo.naturalHeight*ratio:photo.naturalWidth,sh=srcRatio>ratio?photo.naturalHeight:photo.naturalWidth/ratio;ctx.drawImage(photo,(photo.naturalWidth-sw)/2,(photo.naturalHeight-sh)/2,sw,sh,0,0,W,H);}
+  else {const sw=photo.naturalWidth/2,sh=photo.naturalHeight/2;ctx.drawImage(photo,(p.crop%2)*sw,Math.floor(p.crop/2)*sh,sw,sh,0,0,W,H);}
+ }
+}
+else {ctx.fillStyle='#bfaf9a';ctx.fillRect(0,H*.85,W,H*.15);ctx.fillStyle='#f5f1e9';ctx.fillRect(0,H*.835,W,H*.015);}
+if(!art){lastGeometry=null;updateOutputs();return;}
+const q=geometry(W,H);lastGeometry=q;renderMounted(q,W,H);updateOutputs();}
+function autoFit(){let p=typeof mode==='number'?presets[mode]:mode==='custom'?{x:50,y:30,w:34}:{x:50,y:43,w:38};const [W,H]=dimensions();const ar=art?imageWidth(art)/imageHeight(art):1.42;let s=Math.min(p.w,(H*(typeof mode==='number'?sceneLight[mode].cap:mode==='custom'?.35:.42)*ar/W)*100);set('horizontal',p.x);set('vertical',p.y);set('scale',Math.max(3,Math.round(s/(1+2*(val('width')+val('mat'))/100))));set('angle',0);draw();}
+function selectTab(name){setMoveMode(false);for(const button of document.querySelectorAll('[role=tab]')){const active=button.id===name+'Tab';button.setAttribute('aria-selected',String(active));$(button.getAttribute('aria-controls')).hidden=!active;}}
+for(const name of ['rooms','frame','position'])$(name+'Tab').addEventListener('click',()=>selectTab(name));
+for(const b of document.querySelectorAll('[data-room]')) b.addEventListener('click',()=>{clearRoomPhoto();pickRoom(b.dataset.room==='plain'?'plain':Number(b.dataset.room));status('Sample room selected.');});
+function frameSelection(value){for(const b of document.querySelectorAll('[data-color]'))b.setAttribute('aria-pressed',String(b.dataset.color===value));}
+for(const b of document.querySelectorAll('[data-color]'))b.addEventListener('click',()=>{const color=b.dataset.color;if(color==='none'){set('width',0);set('mat',0);}else{$('frame').value=color;if(val('width')===0)set('width',3);}frameSelection(color);draw();});
+$('frame').addEventListener('input',()=>{if(val('width')===0)set('width',3);frameSelection($('frame').value);queueDraw();});
+for(const id of ['wall','matColor','width','mat','scale','angle','horizontal','vertical'])$(id).addEventListener('input',()=>{if(id==='width')frameSelection(val('width')===0?'none':$('frame').value);queueDraw();});
+function clearRoomPhoto(preserve=false){tokens.room++;if(!preserve)releasePhoto(room);room=null;roomFilename='';$('room').value='';$('roomFile').textContent='No room photo selected';$('moveRoomToArt').hidden=true;}
+function setArtwork(im,filename){if(art!==im)releasePhoto(art);art=im;$('artworkUpload').classList.add('has-art');$('moveMode').hidden=false;setMoveMode(false);$('artFile').textContent=filename;$('artButtonText').textContent='Change artwork photo';$('clearArt').hidden=false;$('save').disabled=false;autoFit();}
+// Decode locally and retain only a bounded-size image for live rendering.
+function within(promise, ms, onLate){
+  let timer, expired=false;
+  return new Promise((resolve,reject)=>{
+    timer=setTimeout(()=>{expired=true;reject(new Error('Image decoding timed out'));},ms);
+    Promise.resolve(promise).then(value=>{if(expired){onLate?.(value);return;}clearTimeout(timer);resolve(value);},error=>{if(!expired){clearTimeout(timer);reject(error);}});
+  });
+}
+async function upload(e){
+ const input=e.target,id=input.id,file=input.files?.[0];if(!file)return;
+ const token=++tokens[id];input.value='';setMoveMode(false);status('Opening '+file.name+'…');
+ let url,im,preview;
+ try{
+  if(file.size>80*1024*1024) throw new Error('File too large');
+  await new Promise(resolve=>setTimeout(resolve,0));
+  if(token!==tokens[id])return;
+  url=URL.createObjectURL(file);im=new Image();
+  await within(new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject;im.src=url;}),20000);
+  if(token!==tokens[id])return;
+  if(!im.naturalWidth||!im.naturalHeight)throw new Error('Empty image');
+  const ratio=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));
+  const w=Math.max(1,Math.round(im.naturalWidth*ratio)),h=Math.max(1,Math.round(im.naturalHeight*ratio));
+  // Prefer async image resizing; fall back for browsers that do not support it.
+  if(typeof createImageBitmap==='function'){
+   try{preview=await within(createImageBitmap(im,{resizeWidth:w,resizeHeight:h,resizeQuality:'medium'}),20000,releasePhoto);}catch(error){if(error?.message==='Image decoding timed out')throw error;}
+  }
+  if(!preview){
+   preview=document.createElement('canvas');preview.width=w;preview.height=h;
+   const pc=preview.getContext('2d');if(!pc)throw new Error('Unable to create photo preview');
+   pc.drawImage(im,0,0,w,h);
+  }
+  if(token!==tokens[id]){releasePhoto(preview);return;}
+  if(id==='room'){
+   releasePhoto(room);room=preview;roomFilename=file.name;$('roomFile').textContent=file.name;
+   $('moveRoomToArt').hidden=false;pickRoom('custom');
+  }else{setArtwork(preview,file.name);}
+  status((id==='room'?'Room photo':'Artwork')+' loaded successfully.');
+ }catch(error){if(preview&&preview!==art&&preview!==room)releasePhoto(preview);if(token===tokens[id])status(error?.message==='Image decoding timed out'?'Photo decoding took too long. Try a smaller JPEG or PNG copy.':error?.message==='File too large'?'This file is over 80 MB. Export a smaller JPEG or PNG copy; your original is unchanged.':'This image could not be opened. Try JPEG, PNG or WebP.',true);}
+ finally{if(im){im.onload=im.onerror=null;im.src='';}if(url)URL.revokeObjectURL(url);}
+}
+$('room').addEventListener('change',upload);$('art').addEventListener('change',upload);
+$('moveRoomToArt').addEventListener('click',()=>{if(!room)return;const im=room,filename=roomFilename;tokens.art++;$('art').value='';clearRoomPhoto(true);$('roomPhotoSection').open=false;pickRoom(lastSampleRoom);setArtwork(im,filename);status('Your photo is now on the wall as artwork.');});
+$('clearArt').addEventListener('click',()=>{tokens.art++;releasePhoto(art);art=null;setMoveMode(false);$('moveMode').hidden=true;$('artworkUpload').classList.remove('has-art');$('art').value='';$('artFile').textContent='No artwork selected';$('artButtonText').textContent='Choose artwork photo';$('clearArt').hidden=true;$('save').disabled=true;$('previewHelp').textContent='Choose your artwork to begin.';status('Artwork removed from preview. Original photo is unchanged.');autoFit();});
+$('fit').addEventListener('click',()=>{autoFit();status('Artwork fitted to the current scene.');});$('reset').addEventListener('click',()=>{autoFit();status('Placement reset.');});
+$('moveMode').addEventListener('click',()=>setMoveMode(!touchMove));
+function point(e){let r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};}
+canvas.addEventListener('pointerdown',e=>{if(!lastGeometry||!e.isPrimary||(e.pointerType==='touch'&&!touchMove))return;let p=point(e),q=lastGeometry,dx=p.x-q.x,dy=p.y-q.y;let lx=dx*Math.cos(q.theta)+dy*Math.sin(q.theta),ly=-dx*Math.sin(q.theta)+dy*Math.cos(q.theta);if(Math.abs(lx)>q.w/2+q.f+q.m||Math.abs(ly)>q.h/2+q.f+q.m)return;drag={id:e.pointerId,x:dx,y:dy};try{canvas.setPointerCapture(e.pointerId);}catch{drag=null;}});
+canvas.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const p=point(e);set('horizontal',Math.max(0,Math.min(100,(p.x-drag.x)/canvas.width*100)));set('vertical',Math.max(0,Math.min(100,(p.y-drag.y)/canvas.height*100)));queueDraw();});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{if(drag?.id===e.pointerId)drag=null;});
+$('save').addEventListener('click',()=>{if(!art)return;draw();try{canvas.toBlob(blob=>{if(!blob){status('Could not save this preview.',true);return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='inkspirations-wall-studio.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);status('Your preview is ready to download.');},'image/png');}catch{status('Could not save this preview.',true);}});
+window.addEventListener('blur',()=>setMoveMode(false));document.addEventListener('visibilitychange',()=>{if(document.hidden)setMoveMode(false);});
+for(const [file,photo] of Object.entries(livingPhotos)){photo.onload=()=>{if(typeof mode==='number'&&presets[mode].photo===file)draw();};photo.onerror=()=>{if(typeof mode==='number'&&presets[mode].photo===file)status('Room photo could not load. Try a different room.',true);};photo.src=file;}
+stock.onload=()=>draw();stock.onerror=()=>status('Sample room could not load. You can still choose your own photo.',true);stock.src='rooms.jpg';autoFit();
+// Opened from an artwork page: load that picture automatically. Only pictures on this site are accepted.
+async function loadFromGallery(){
+ const params=new URLSearchParams(location.search),image=params.get('image'),title=(params.get('artwork')||'Selected artwork').slice(0,120);
+ if(!image)return;
+ let url;try{url=new URL('../'+image,location.href);}catch{return;}
+ if(url.origin!==location.origin||!url.pathname.includes('/assets/images/'))return;
+ const token=++tokens.art,im=new Image();status('Loading '+title+'…');
+ try{
+  await within(new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject;im.src=url.href;}),20000);
+  if(token!==tokens.art)return;
+  setArtwork(im,title);
+  $('uploadTitle').textContent=title;$('uploadHelp').textContent='Try a sample room, or use a photo of your own wall.';
+  $('wallLabel').hidden=false;
+  const order=new URLSearchParams({artwork:title,image});$('orderLink').href='../pricing.html?'+order+'#production-stores';$('orderLink').hidden=false;
+  status(title+' is on the wall.');
+ }catch{if(token===tokens.art)status('This artwork could not load. Go back to the gallery and try again.',true);}
+}
+loadFromGallery();
+$('ownWall').addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;$('roomPhotoSection').open=true;upload({target:{id:'room',files:[file],value:''}});e.target.value='';});
+$('art').addEventListener('change',()=>{$('orderLink').hidden=true;$('uploadTitle').textContent='Choose your artwork';});
+$('clearArt').addEventListener('click',()=>{$('orderLink').hidden=true;$('uploadTitle').textContent='Choose your artwork';});
+</script>
+</body></html>
