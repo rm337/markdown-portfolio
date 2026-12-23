@@ -250,7 +250,7 @@
           q9_textbox7: selectedTitle,
           q31_textarea29: `Print provider: ${provider}. Please confirm the available product, size, material, and price.`
         });
-        return `https://form.jotform.com/262514078519057?${request.toString()}`;
+        return `https://form.jotform.com/262514078519057?${request.toString().replace(/\+/g, "%20")}`;
       };
 
       if (selectedTitle) {
