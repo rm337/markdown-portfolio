@@ -18,7 +18,7 @@
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth;background:var(--ink)}
-    body{margin:0;background:linear-gradient(145deg,#02080d,#082536 48%,#02090f);color:var(--paper);font-family:Inter,Arial,sans-serif;line-height:1.55}
+    body{margin:0;overflow-x:hidden;background:linear-gradient(145deg,#02080d,#082536 48%,#02090f);color:var(--paper);font-family:Inter,Arial,sans-serif;line-height:1.55}
     a{color:inherit}
     .skip-link{position:absolute;left:-9999px}
     .skip-link:focus{left:1rem;top:1rem;z-index:100;background:#fff;color:#000;padding:.8rem}
@@ -46,6 +46,16 @@
     .price-card h3{margin:.7rem 0 .4rem;font-size:clamp(1.7rem,3vw,2.5rem)}
     .price{margin:.4rem 0;font-size:1.15rem;font-weight:900}
     .price-card p{margin:.6rem 0 0;color:var(--muted)}
+    .selection-panel{display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:clamp(1.25rem,4vw,3rem);align-items:center;margin:0 0 2rem;padding:clamp(1rem,3vw,2rem);border:1px solid rgba(114,200,221,.48);background:linear-gradient(120deg,rgba(8,48,69,.92),rgba(2,13,22,.88));box-shadow:0 22px 70px rgba(0,0,0,.24)}
+    .selection-panel[hidden]{display:none}
+    .selection-panel img{display:block;width:100%;max-height:290px;object-fit:contain;background:#02080d;border:1px solid var(--line)}
+    .selection-panel h3{margin:.25rem 0 .6rem;font-size:clamp(2rem,5vw,4rem);line-height:1}
+    .selection-panel p{max-width:700px;margin:.5rem 0;color:var(--muted)}
+    .selection-empty{margin:0 0 2rem;padding:clamp(1.2rem,3vw,2rem);border:1px dashed rgba(114,200,221,.5);background:rgba(114,200,221,.07)}
+    .selection-empty[hidden]{display:none}
+    .selection-empty h3{margin:0;font-size:clamp(1.7rem,4vw,2.8rem)}
+    .selection-empty p{max-width:720px;color:var(--muted)}
+    .provider-step{display:block;margin-bottom:.4rem;color:var(--glow);font-size:.68rem;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
     .order-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.2rem,4vw,3rem);align-items:start}
     .order-form,.order-note{padding:clamp(1.3rem,3vw,2.2rem);border:1px solid var(--line);background:rgba(2,13,22,.78)}
     .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
@@ -61,7 +71,7 @@
     .notice{margin-top:1.5rem;padding:1rem;border-left:3px solid var(--glow);background:rgba(114,200,221,.08);color:var(--muted)}
     footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:2rem clamp(1.2rem,6vw,6rem);color:var(--muted);font-size:.84rem}
     @media(max-width:860px){
-      .section-head,.order-layout{grid-template-columns:1fr}
+      .section-head,.order-layout,.selection-panel{grid-template-columns:1fr}
       .price-grid{grid-template-columns:1fr 1fr}
     }
     @media(max-width:620px){
@@ -78,7 +88,9 @@
     <div class="links">
       <a href="index.html">Home</a>
       <a href="portfolio.html">Portfolio</a>
-      <a href="#pricing">Pricing</a>
+      <a href="#pricing">Shop My Art</a>
+      <a href="#production-stores">Custom Print Options</a>
+      <a href="studio-resources.html">Studio Resources</a>
       <a href="#order-builder">Order</a>
       <a href="index.html#contact">Contact</a>
     </div>
@@ -87,12 +99,15 @@
   <main id="main-content">
     <header class="hero">
       <p class="kicker">Inkspirations Studios · Robert Marleton</p>
-      <h1>Pricing & Orders</h1>
-      <p class="lead">Choose how you want to shop. Prints and fulfilled products, studio product concepts and merch, and custom or original work each have their own path.</p>
+      <h1>Shop My Art</h1>
+      <p class="lead">Choose the artwork you want, review it here, and then select the print provider that fits your order.</p>
       <div class="actions">
-        <a class="btn primary" href="shop.html">Shop Prints & Products</a>
+        <a class="btn primary" href="portfolio.html#portfolio">Choose an Image</a>
+        <a class="btn" href="#production-stores">Choose a Provider</a>
+        <a class="btn" href="shop.html">All Shop Options</a>
         <a class="btn" href="#order-builder">Request Custom Work</a>
         <a class="btn" href="portfolio.html">Return to the Gallery</a>
+        <a class="btn" href="studio-resources.html">Studio Resources</a>
       </div>
     </header>
 
@@ -106,8 +121,51 @@
         <article class="price-card"><span>Custom Work</span><h3>Commissions</h3><p class="price">Quoted individually</p><p>Scope, materials, and schedule are confirmed directly before work begins.</p></article>
         <article class="price-card"><span>Creative Services</span><h3>Design & Direction</h3><p class="price">Quoted by project</p><p>Brand presentation, creative consultation, and visual direction.</p></article>
       </div>
-      <div class="actions"><a class="btn primary" href="shop.html">Choose a Shop Path</a></div>
+      <div class="actions"><a class="btn primary" href="portfolio.html#portfolio">Choose an Image from the Gallery</a></div>
       <p class="notice">Copyright remains with Robert Marleton unless a separate written license is provided. Purchasing a physical item does not transfer reproduction or commercial-use rights.</p>
+    </section>
+
+    <section class="section" id="production-stores">
+      <div class="section-head">
+        <div><p class="kicker">Image + Provider</p><h2>Your artwork stays with you through the order.</h2></div>
+        <p>Step 1: choose an image in the gallery. Step 2: confirm it below. Step 3: use Pixels, Printful, or Printify for that selected image.</p>
+      </div>
+      <div class="selection-empty" id="selection-empty">
+        <span class="provider-step">Step 1 of 3</span>
+        <h3>Choose your image first.</h3>
+        <p>Open the gallery, select the artwork or photograph you want, and press <strong>Choose Print Provider</strong>. Your selection will return here automatically.</p>
+        <div class="actions"><a class="btn primary" href="portfolio.html#portfolio">Browse All Images</a><a class="btn" href="portfolio-gallery.html#gallery-grid">Open Interactive Gallery</a></div>
+      </div>
+      <article class="selection-panel" id="selection-panel" hidden>
+        <img id="selected-artwork-image" src="" alt="Selected artwork preview" decoding="async">
+        <div>
+          <span class="provider-step">Step 2 of 3 · Your selected image</span>
+          <h3 id="selected-artwork-title"></h3>
+          <p>This is the image that will be used for the provider you choose below. Printful and Printify requests keep this artwork title attached to the order.</p>
+          <div class="actions"><a class="btn" href="portfolio.html#portfolio">Choose a Different Image</a></div>
+        </div>
+      </article>
+      <div class="price-grid">
+        <article class="price-card">
+          <span>Step 3 · Live Storefront</span>
+          <h3>Pixels</h3>
+          <p>If the selected image is already published on Pixels, this opens its exact product page. Otherwise, it prepares a request for that image.</p>
+          <div class="actions"><a class="btn primary" id="pixels-provider-action" href="portfolio.html#portfolio">Choose an Image First</a></div>
+        </article>
+        <article class="price-card">
+          <span>Step 3 · Custom Production</span>
+          <h3>Printful</h3>
+          <p>Use the selected image in a custom Printful production request. Robert confirms the size, material, price, and product before production.</p>
+          <div class="actions"><a class="btn" id="printful-provider-action" href="portfolio.html#portfolio">Choose an Image First</a></div>
+        </article>
+        <article class="price-card">
+          <span>Step 3 · Custom Production</span>
+          <h3>Printify</h3>
+          <p>Use the selected image in a custom Printify production request. Robert confirms the size, material, price, and product before production.</p>
+          <div class="actions"><a class="btn" id="printify-provider-action" href="portfolio.html#portfolio">Choose an Image First</a></div>
+        </article>
+      </div>
+      <p class="notice">Pixels is the only live Inkspirations storefront shown here. Printful and Printify are production services, not public Inkspirations shops; custom products are prepared only after the artwork and order details are confirmed.</p>
     </section>
 
     <section class="section" id="order-builder">
@@ -166,6 +224,67 @@
       const params = new URLSearchParams(location.search);
       const product = document.getElementById('product');
       const artwork = document.getElementById('artwork');
+      const selectedTitle = (params.get('artwork') || '').trim();
+      const selectedImage = (params.get('image') || '').trim();
+      const selectedPixelsUrl = (params.get('pixels') || '').trim();
+
+      const safeImageUrl = value => {
+        if (!value) return '';
+        try {
+          const url = new URL(value, location.href);
+          return url.origin === location.origin && url.pathname.includes('/assets/images/') ? url.href : '';
+        } catch { return ''; }
+      };
+
+      const safePixelsUrl = value => {
+        if (!value) return '';
+        try {
+          const url = new URL(value);
+          const host = url.hostname.toLowerCase();
+          return url.protocol === 'https:' && (host === 'pixels.com' || host.endsWith('.pixels.com') || host === 'fineartamerica.com' || host.endsWith('.fineartamerica.com')) ? url.href : '';
+        } catch { return ''; }
+      };
+
+      const requestLink = provider => {
+        const request = new URLSearchParams({
+          q9_textbox7: selectedTitle,
+          q31_textarea29: `Print provider: ${provider}. Please confirm the available product, size, material, and price.`
+        });
+        return `https://form.jotform.com/262514078519057?${request.toString()}`;
+      };
+
+      if (selectedTitle) {
+        document.getElementById('selection-empty').hidden = true;
+        document.getElementById('selection-panel').hidden = false;
+        document.getElementById('selected-artwork-title').textContent = selectedTitle;
+        const imageUrl = safeImageUrl(selectedImage);
+        const imageElement = document.getElementById('selected-artwork-image');
+        if (imageUrl) {
+          imageElement.src = imageUrl;
+          imageElement.alt = `${selectedTitle}, selected for print`;
+        } else {
+          imageElement.hidden = true;
+        }
+
+        const pixelsAction = document.getElementById('pixels-provider-action');
+        const pixelsUrl = safePixelsUrl(selectedPixelsUrl);
+        pixelsAction.href = pixelsUrl || requestLink('Pixels');
+        pixelsAction.textContent = pixelsUrl ? 'Order This Image on Pixels' : 'Request This Image on Pixels';
+        pixelsAction.target = '_blank';
+        pixelsAction.rel = 'noopener noreferrer';
+
+        const printfulAction = document.getElementById('printful-provider-action');
+        printfulAction.href = requestLink('Printful');
+        printfulAction.target = '_blank';
+        printfulAction.rel = 'noopener noreferrer';
+        printfulAction.textContent = 'Use Printful for This Image';
+        const printifyAction = document.getElementById('printify-provider-action');
+        printifyAction.href = requestLink('Printify');
+        printifyAction.target = '_blank';
+        printifyAction.rel = 'noopener noreferrer';
+        printifyAction.textContent = 'Use Printify for This Image';
+        artwork.value = selectedTitle;
+      }
       if (params.get('product')) {
         const requested = params.get('product').toLowerCase();
         const match = [...product.options].find(option => {

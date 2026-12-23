@@ -32,7 +32,7 @@ const els = {
 
 async function initGallery() {
   try {
-    const response = await fetch('data/portfolio-gallery.json', { cache: 'default' });
+    const response = await fetch('data/portfolio-gallery.json?v=20260817-no-identity-card', { cache: 'no-store' });
     if (!response.ok) throw new Error(`Gallery JSON failed to load: ${response.status}`);
     const data = await response.json();
     state.allItems = Array.isArray(data.items) ? data.items.filter(item => item && item.image) : [];
@@ -113,9 +113,15 @@ function isInquirable(item) {
 }
 
 function createInquiryLink(item) {
-  const subject = encodeURIComponent(`Inkspirations Studios inquiry: ${item.title}`);
-  const body = encodeURIComponent(`Hello Robert,\n\nI would like to ask about “${item.title}.”\n\nPlease send me more information about availability, pricing, or commissioning related work.\n\nThank you.`);
   return "https://form.jotform.com/262514078519057";
+}
+
+function createProviderLink(item) {
+  const params = new URLSearchParams({
+    artwork: item.title,
+    image: item.image
+  });
+  return `pricing.html?${params.toString()}#production-stores`;
 }
 
 const artworkPageSlugs = new Set(["between-waves","blue-current-curved-wood-study","blue-field","blue-wave-wood-panel","burned-motion-razorback","electric-love-blue-variation","electric-love","lest-we-forget","love-study-title-pending","rainline-study","release","say-no-to-provoke-and-blame","small-town-teacher","submersion","sunflower-mandala","u-r-priceless","washed-out","we-are-not-descended-from-fearful-men"]);
@@ -154,6 +160,7 @@ function renderFeatured() {
       <p>${escapeHtml(featuredItem.description || '')}</p>
       <div class="card-actions">
         <button class="button primary" type="button" data-featured-open>Open Lightbox</button>
+        <a class="button" href="${escapeAttribute(createProviderLink(featuredItem))}">Choose Print Provider</a>
         ${inquiryButton}
       </div>
     </div>
@@ -256,9 +263,8 @@ function updateLightbox() {
   els.lightboxKicker.textContent = [item.collection, item.type].filter(Boolean).join(' · ');
   els.lightboxMeta.innerHTML = '';
   if (els.takeHome) {
-    const canInquire = isInquirable(item);
-    els.takeHome.href = canInquire ? createInquiryLink(item) : 'pricing.html';
-    els.takeHome.textContent = canInquire ? 'Ask About This Piece' : 'View Pricing';
+    els.takeHome.href = createProviderLink(item);
+    els.takeHome.textContent = 'Choose Print Provider';
   }
 
   [['Medium', item.medium], ['Year', item.year], ['Priority', item.priority ? `Gallery ${item.priority}` : '']]

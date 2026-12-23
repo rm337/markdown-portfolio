@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="studio-music.css?v=20260711">
   <link rel="stylesheet" href="site-nav.css?v=20260722">
   <style>
-    html,body,#portfolio,.gallery-tools,#galleryGrid,.gallery-card{overflow-anchor:none!important}
+    html,body,#portfolio,.gallery-tools,#galleryGrid,.gallery-card{overflow-anchor:none!important}html,body{overflow-x:hidden}
     #portfolio,#writing,#functional,#interactive{scroll-margin-top:24px}
     html.selected-work-open,body.selected-work-open{overflow:hidden!important;overscroll-behavior:none!important}
     body.selected-work-open{position:fixed!important;left:0!important;right:0!important;width:100%!important}
@@ -49,12 +49,222 @@
 <body>
   <a class="skip-link" href="#portfolio">Skip to the gallery</a>
   <div class="ink-particles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-  <nav class="nav" aria-label="Primary navigation"><a class="brand" href="index.html#top">Inkspirations Studios</a><div class="links"><a href="index.html#top">Home</a><a href="portfolio.html#portfolio">Portfolio</a><a href="portfolio-gallery.html">Interactive Gallery</a><a href="pricing.html">Pricing & Orders</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div></nav>
+  <nav class="nav" aria-label="Primary navigation"><a class="brand" href="index.html#top">Inkspirations Studios</a><div class="links"><a href="index.html#top">Home</a><a href="portfolio.html#portfolio">Portfolio</a><a href="portfolio-gallery.html">Interactive Gallery</a><a href="pricing.html">Shop My Art</a><a href="studio-resources.html">Studio Resources</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div></nav>
   <main id="top">
     <header class="hero studio-entry gallery-entry"><div class="hero-copy"><p class="kicker">Inkspirations Gallery</p><h1>Robert Marleton Gallery</h1><p class="welcome">A focused public portfolio for artwork, creative direction, brand presentation, and functional art concepts.</p><p>This gallery is intentionally curated. It leads with the strongest verified artwork image currently in the repository and supports it with clear studio directions instead of padded or broken image placeholders.</p><nav class="gallery-mood" aria-label="Gallery shortcuts"><a href="#portfolio">Selected Work</a><a href="pricing.html">Pricing & Orders</a><a href="#interactive" data-jump="rooms">Rooms To Enter</a></nav><div class="actions"><a class="btn primary" href="#portfolio">View the Gallery</a><a class="btn" href="pricing.html">View Pricing & Order</a><a class="btn" href="portfolio-gallery.html">Open Interactive Gallery</a><a class="btn" href="index.html#contact">Contact Robert</a><button class="btn audio-toggle" type="button" data-audio-mode="studio" aria-pressed="false">Play Blue Current</button></div></div></header>
     <section class="section world-section" id="world"><div class="section-head gallery-head"><div><p class="kicker">Studio Journey</p><h2>A clear path through the work.</h2><p>The visitor sees the artwork first, then the studio identity, creative direction, writing, functional art, and ways to order.</p></div><span class="meta">Curated Path</span></div><div class="world-grid" aria-label="Inkspirations Studios portfolio areas"><a class="world-card featured-world" href="#portfolio"><span class="room-kicker">Artwork</span><strong>Artwork Gallery</strong><span>Finished visual work and supporting portfolio directions presented without exposing internal systems.</span></a><a class="world-card featured-world" href="pricing.html"><span class="room-kicker">Acquire</span><strong>Pricing & Orders</strong><span>Clear starting prices for prints, canvas, coasters, shirts, originals, and commissions.</span></a><a class="world-card" href="portfolio-gallery.html"><span class="room-kicker">Interactive</span><strong>Interactive Gallery</strong><span>Search, filter, and open selected work in a larger lightbox gallery.</span></a><a class="world-card" href="#writing"><span class="room-kicker">Words</span><strong>Writing Room</strong><span>A quiet home for the language side of Inkspirations Studios.</span></a><a class="world-card" href="#functional"><span class="room-kicker">Functional Art</span><strong>Functional Art Concepts</strong><span>Product-minded creative direction for objects, coasters, and usable surfaces.</span></a><a class="world-card" href="rooms.html#ocean-of-ink"><span class="room-kicker">Atmosphere</span><strong>Ocean of Ink</strong><span>The blue ink-in-water atmosphere that connects the studio identity.</span></a><a class="world-card" href="#interactive" data-jump="rooms"><span class="room-kicker">Rooms</span><strong>Rooms To Enter</strong><span>A doorway into writing, atmosphere, and deeper studio spaces.</span></a></div></section>
     <section class="section gallery-section photographer-gallery" id="portfolio"><div class="section-head gallery-head"><div><p class="kicker">Artwork</p><h2>Selected work, clearly presented.</h2><p>Open a card to see the piece larger, read the portfolio note, and use Pricing & Orders for available formats.</p></div><span class="meta" id="galleryCount">Gallery</span></div><div class="gallery-tools photographer-tools" aria-label="Gallery controls"><div class="filter-row" id="filterRow" aria-label="Filter artwork by category"></div><div class="gallery-fields"><label class="field-label" for="gallerySearch">Search</label><input id="gallerySearch" class="gallery-input" type="search" placeholder="Search artwork, medium, or title"><label class="field-label" for="gallerySort">Sort</label><select id="gallerySort" class="gallery-select"><option value="curated">Gallery order</option><option value="title">Title A-Z</option><option value="category">Artwork type</option></select></div></div><div class="gallery-grid photographer-grid" id="galleryGrid" aria-live="polite">
       <!-- DISCOVERY_GALLERY_START -->
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/the-quiet-curve.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/serene-railway-perspective-robert-marleton.jpg" alt="The Quiet Curve, Black and White Photography." width="300" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">The Quiet Curve</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/headlight-through-the-hollow.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/train-approaching-on-lonely-tracks-robert-marleton.jpg" alt="Headlight Through the Hollow, Black and White Photography." width="300" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">Headlight Through the Hollow</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/primal-burn.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/primal-burn-inkspirations-studios.jpg" alt="Primal Burn, Digital Art." width="410" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Artwork</span><span class="gallery-card-title">Primal Burn</span><span class="gallery-card-medium">Digital Art</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/beneath-the-gwb-market.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/beneath-the-gwb-market-robert-marleton.jpg" alt="Beneath the GWB Market, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">Beneath the GWB Market</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/where-the-city-crosses-itself.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/urban-railway-and-highway-intersection-robert-marleton.jpg" alt="Where the City Crosses Itself, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">Where the City Crosses Itself</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/montagu-s-gusto-cafe.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/montagus-gusto-cafe-robert-marleton.jpg" alt="Montagu&#39;s Gusto Cafe, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">Montagu&#39;s Gusto Cafe</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/a-city-block-in-passing.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/urban-street-scene-in-black-and-white-robert-marleton.jpg" alt="A City Block in Passing, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">A City Block in Passing</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/where-the-woods-remember-water.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/forest-reflections-in-monochrome-robert-marleton.jpg" alt="Where the Woods Remember Water, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">Where the Woods Remember Water</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/manhattan-interrupted.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/city-skyline-behind-chain-link-fence-robert-marleton.jpg" alt="Manhattan, Interrupted, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">Manhattan, Interrupted</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/weight-of-the-crossing.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/urban-bridge-architecture-scene-robert-marleton.jpg" alt="Weight of the Crossing, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">Weight of the Crossing</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/a-promise-above-the-ruins.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/urban-overpass-with-billboard-robert-marleton.jpg" alt="A Promise Above the Ruins, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">A Promise Above the Ruins</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/the-house-time-kept.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/vintage-american-farmhouse-robert-marleton.jpg" alt="The House Time Kept, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">The House Time Kept</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/arches-above-the-rush.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/urban-bridge-over-city-traffic-robert-marleton.jpg" alt="Arches Above the Rush, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">Arches Above the Rush</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/stillness-along-the-row.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/urban-street-with-parked-cars-robert-marleton.jpg" alt="Stillness Along the Row, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">Stillness Along the Row</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/crane-beneath-a-restless-sky.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/industrial-landscape-with-crane-robert-marleton.jpg" alt="Crane Beneath a Restless Sky, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">Crane Beneath a Restless Sky</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/toward-the-distant-towers.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/highway-towards-city-skyline-robert-marleton.jpg" alt="Toward the Distant Towers, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">Toward the Distant Towers</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/rain-at-the-edge-of-the-woods.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/quiet-rainy-forest-street-scene-robert-marleton.jpg" alt="Rain at the Edge of the Woods, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">Rain at the Edge of the Woods</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/scaffolds-behind-the-branches.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/urban-construction-site-with-trees-robert-marleton.jpg" alt="Scaffolds Behind the Branches, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">Scaffolds Behind the Branches</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/parallel-into-silence.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/black-and-white-railway-tracks-robert-marleton.jpg" alt="Parallel Into Silence, Black and White Photography." width="300" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">Parallel Into Silence</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/black-water-bare-trees.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/mysterious-winter-swamp-robert-marleton.jpg" alt="Black Water, Bare Trees, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">Black Water, Bare Trees</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/a-city-kept-at-distance.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/urban-skyline-behind-chain-link-fence-robert-marleton.jpg" alt="A City Kept at Distance, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">A City Kept at Distance</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/the-city-held-in-suspension.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/urban-bridge-and-cityscape-robert-marleton.jpg" alt="The City Held in Suspension, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">The City Held in Suspension</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/the-factory-keeps-its-silence.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/abandoned-industrial-building-robert-marleton.jpg" alt="The Factory Keeps Its Silence, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">The Factory Keeps Its Silence</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/two-windows-no-light.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/brick-wall-with-black-windows-robert-marleton.jpg" alt="Two Windows, No Light, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">Two Windows, No Light</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/bend-toward-the-light.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/curved-railway-track-in-black-and-white-robert-marleton.jpg" alt="Bend Toward the Light, Black and White Photography." width="300" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">Bend Toward the Light</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/crown-over-the-crossroads.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/urban-street-with-fast-food-sign-robert-marleton.jpg" alt="Crown Over the Crossroads, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">Crown Over the Crossroads</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/where-the-wires-went-silent.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/abandoned-railway-yard-robert-marleton.jpg" alt="Where the Wires Went Silent, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">Where the Wires Went Silent</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/city-beyond-the-wire.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/city-skyline-behind-fencing-robert-marleton.jpg" alt="City Beyond the Wire, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">City Beyond the Wire</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/freight-across-the-iron-span.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/trucks-on-iron-bridge-robert-marleton.jpg" alt="Freight Across the Iron Span, Black and White Photography." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Pixels Photography</span><span class="gallery-card-title">Freight Across the Iron Span</span><span class="gallery-card-medium">Black and White Photography</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/we-are-not-descended-from-fearful-men.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/we-are-not-descended-from-fearful-men-robert-marleton.jpg" alt="We Are Not Descended From Fearful Men, Carved and Painted Wood." width="400" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Wood Pieces</span><span class="gallery-card-title">We Are Not Descended From Fearful Men</span><span class="gallery-card-medium">Carved and Painted Wood</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/blue-current-wood-panel.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/blue-current-wood-panel-robert-marleton.jpg" alt="Blue Current Wood Panel, Painted Wood." width="533" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Wood Pieces</span><span class="gallery-card-title">Blue Current Wood Panel</span><span class="gallery-card-medium">Painted Wood</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/blue-current-carved-wood-form.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/pixels/blue-current-carved-wood-form-robert-marleton.jpg" alt="Blue Current Carved Wood Form, Carved and Painted Wood." width="300" height="400" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Wood Pieces</span><span class="gallery-card-title">Blue Current Carved Wood Form</span><span class="gallery-card-medium">Carved and Painted Wood</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/blue-current-curved-wood-study.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/coasters/curved-blue-object-coaster-study.jpg" alt="Blue Current Curved Wood Study, Painted Wood / Experimental Object." width="1350" height="1800" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Wood Pieces</span><span class="gallery-card-title">Blue Current Curved Wood Study</span><span class="gallery-card-medium">Painted Wood / Experimental Object</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/blue-wave-wood-panel.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/coasters/blue-wave-wood-panel-functional-art.jpg" alt="Blue Wave Wood Panel, Painted Wood / Wall Art Study." width="1800" height="1350" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Wood Pieces</span><span class="gallery-card-title">Blue Wave Wood Panel</span><span class="gallery-card-medium">Painted Wood / Wall Art Study</span></span>
+        </a>
+      </article>
+      <article class="gallery-card photographer-card discovery-card">
+        <a class="gallery-open" href="artwork/burned-motion-razorback.html">
+          <span class="gallery-image-wrap"><img src="assets/images/portfolio/thumbs/red-motion-panel-thumb.jpg" alt="Burned Motion / Razorback, Woodburning / Mixed Media." width="700" height="242" loading="lazy" decoding="async"></span>
+          <span class="gallery-card-copy"><span class="gallery-card-kicker">Wood Pieces</span><span class="gallery-card-title">Burned Motion / Razorback</span><span class="gallery-card-medium">Woodburning / Mixed Media</span></span>
+        </a>
+      </article>
       <article class="gallery-card photographer-card discovery-card">
         <a class="gallery-open" href="artwork/submersion.html">
           <span class="gallery-image-wrap"><img src="assets/images/portfolio/thumbs/soul-current-thumb.jpg" alt="Submersion, Digital Lettering / Ink Study by Robert Marleton." width="700" height="700" loading="lazy" decoding="async"></span>
@@ -159,7 +369,7 @@
       </article>
       <!-- DISCOVERY_GALLERY_END -->
     </div><p class="empty-gallery" id="emptyGallery" hidden>No works match this view yet. Try another path through the gallery.</p><div class="actions" style="margin-top:1rem"><a class="btn primary" href="pricing.html">See Pricing & Start an Order</a></div></section>
-    <section class="section feature-section" id="writing"><div class="feature-panel feature-panel-wide"><div><p class="kicker">Original Poetry · Available for Purchase</p><h2>Shades of Blue</h2><p class="meta">Written by Robert Marleton</p><div class="poem-text" aria-label="Shades of Blue by Robert Marleton"><p>Shades of blue color the sky;<br>The sun peeks through the canvas;<br>Shades of warmth envelop the clouds.</p><p>It begins to rain, creating a palette of blue against itself;<br>The sun emerges again,<br>bathing in its own warmth and beauty.</p><p>It’s raining again—<br>forces of nature in remorseful conflict.<br>The rain consumes the sky now,<br>spilling over like unshed tears.</p><p>The storm rages on, nothing breaks;<br>Shades of blue color the sky…</p></div><p><strong>© 2026 Robert Marleton. All rights reserved.</strong> This poem is not free to reproduce, republish, distribute, or use commercially. Purchase of a physical copy does not transfer copyright.</p></div><div><div class="slot-grid" aria-label="Purchase options for Shades of Blue"><article class="asset-slot"><span>Poetry Print</span><strong>Fine-Art Paper Print</strong><small>From $35</small></article><article class="asset-slot"><span>Framed Presentation</span><strong>Ready to Display</strong><small>From $145</small></article><article class="asset-slot"><span>Custom Presentation</span><strong>Made for Your Space</strong><small>Quoted individually</small></article></div><div class="actions"><a class="btn primary" href="https://pixels.com/profiles/robert-marleton" target="_blank" rel="noopener noreferrer">Shop Prints &amp; Products</a><a class="btn" href="https://pixels.com/profiles/robert-marleton" target="_blank" rel="noopener noreferrer">View Product Options</a><a class="btn" href="https://form.jotform.com/262514078519057" target="_blank" rel="noopener noreferrer">Request a Custom Presentation</a></div></div></div></section>
+    <section class="section feature-section" id="writing"><div class="feature-panel feature-panel-wide"><div><p class="kicker">Original Poetry · Available for Purchase</p><h2>Shades of Blue</h2><p class="meta">Written by Robert Marleton</p><div class="poem-text" aria-label="Shades of Blue by Robert Marleton"><p>Shades of blue color the sky;<br>The sun peeks through the canvas;<br>Shades of warmth envelop the clouds.</p><p>It begins to rain, creating a palette of blue against itself;<br>The sun emerges again,<br>bathing in its own warmth and beauty.</p><p>It’s raining again—<br>forces of nature in remorseful conflict.<br>The rain consumes the sky now,<br>spilling over like unshed tears.</p><p>The storm rages on, nothing breaks;<br>Shades of blue color the sky…</p></div><p><strong>© 2026 Robert Marleton. All rights reserved.</strong> This poem is not free to reproduce, republish, distribute, or use commercially. Purchase of a physical copy does not transfer copyright.</p></div><div><div class="slot-grid" aria-label="Purchase options for Shades of Blue"><article class="asset-slot"><span>Poetry Print</span><strong>Fine-Art Paper Print</strong><small>From $35</small></article><article class="asset-slot"><span>Framed Presentation</span><strong>Ready to Display</strong><small>From $145</small></article><article class="asset-slot"><span>Custom Presentation</span><strong>Made for Your Space</strong><small>Quoted individually</small></article></div><div class="actions"><a class="btn primary" href="https://pixels.com/profiles/inkspirationstudios" target="_blank" rel="noopener noreferrer">Shop Prints &amp; Products</a><a class="btn" href="https://pixels.com/profiles/inkspirationstudios" target="_blank" rel="noopener noreferrer">View Product Options</a><a class="btn" href="https://form.jotform.com/262514078519057" target="_blank" rel="noopener noreferrer">Request a Custom Presentation</a></div></div></div></section>
     <section class="section feature-section" id="functional"><div class="feature-panel feature-panel-wide"><div><p class="kicker">Functional Art</p><h2>Objects people can live with.</h2><p>Coaster sets, art tiles, and usable studio objects now have a public starting-price structure and a direct order route.</p></div><div class="slot-grid" aria-label="Functional art directions"><article class="asset-slot"><span>Coaster Direction</span><strong>Blue Current Coasters</strong><small>Sets from $48</small></article><article class="asset-slot"><span>Art Tile</span><strong>Usable Studio Objects</strong><small>From $28</small></article><article class="asset-slot"><span>Custom Work</span><strong>Made for Your Space</strong><small>Quoted individually</small></article></div><div class="actions"><a class="btn primary" href="pricing.html#pricing">View Functional Art Pricing</a><a class="btn" href="pricing.html#pricing">Start an Order</a></div></div></section>
     <section class="section interactive-section" id="interactive"><div class="section-head gallery-head"><div><p class="kicker">Rooms To Enter</p><h2>Rooms that open into the studio.</h2><p>Studio rooms, writing paths, atmosphere, and acquisition routes are gathered here after the main portfolio.</p></div><span class="meta">Rooms</span></div><div class="room-grid" aria-label="Interactive portfolio rooms"><a class="room-card featured-room" href="rooms.html#ocean-of-ink"><span class="room-kicker">Ocean of Ink</span><strong>Ocean Room</strong><span>The blue ink atmosphere that connects the rooms.</span></a><a class="room-card" href="rooms.html#writing-room"><span class="room-kicker">Writing</span><strong>Writing Room</strong><span>A quiet path into Robert's words and reflective studio voice.</span></a><a class="room-card featured-room" href="pricing.html"><span class="room-kicker">Acquire</span><strong>Pricing & Orders</strong><span>Choose a format, review starting prices, and begin a print or commission order.</span></a><a class="room-card" href="rooms.html"><span class="room-kicker">Explore</span><strong>Enter the Rooms</strong><span>Move deeper only after meeting the artwork, writing, and atmosphere.</span></a></div></section>
   </main>
@@ -167,11 +377,11 @@
   <nav class="gallery-float-nav" id="galleryFloatNav" aria-label="Gallery movement controls"><button id="galleryPrevious" type="button" aria-label="Go to previous artwork">↑ Previous</button><button class="filters-button" id="galleryFilters" type="button" aria-label="Return to gallery filters">Filters</button><button id="galleryNext" type="button" aria-label="Go to next artwork">Next ↓</button></nav>
   <nav class="page-return-nav" id="pageReturnNav" aria-label="Return navigation"><button class="gallery-return" id="returnGallery" type="button">↑ Back to Gallery</button><button id="returnTop" type="button">Top ↑</button></nav>
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle"><div class="modal-inner gallery-lightbox"><button class="modal-close" id="closeModal" type="button" aria-label="Close expanded artwork">Close</button><button class="modal-nav modal-prev" id="modalPrev" type="button" aria-label="Previous artwork">Previous</button><img id="modalImg" alt="Expanded portfolio piece"><button class="modal-nav modal-next" id="modalNext" type="button" aria-label="Next artwork">Next</button><div class="detail-zoom-controls" role="group" aria-label="Artwork zoom controls"><button class="detail-zoom-control" type="button" data-detail-zoom-out="modalImg">Zoom Out</button><button class="detail-zoom-control" type="button" data-detail-zoom-in="modalImg">Zoom In</button><button class="detail-zoom-control" type="button" data-detail-zoom-reset="modalImg">Fit to Screen</button></div><div class="modal-bar"><div><span id="modalType" class="meta"></span><h3 id="modalTitle"></h3><p id="modalDesc"></p><dl class="modal-details" aria-label="Artwork details"><div><dt>Status</dt><dd id="modalStatus"></dd></div><div><dt>Price</dt><dd id="modalPrice"></dd></div><div><dt>Dimensions</dt><dd id="modalDimensions"></dd></div><div><dt>Medium</dt><dd id="modalMedium"></dd></div></dl></div><a class="btn primary" id="modalPrimaryAction" href="pricing.html">View Pricing & Order</a><a class="btn" id="modalArtworkPage" href="portfolio.html">Open Artwork Page</a></div></div></div>
-  <script src="portfolio.js?v=20260731-fulfilled"></script>
+  <script src="portfolio.js?v=20260817-print-provider"></script>
   <script src="studio-audio.js?v=20260722-gallery-fix"></script>
   <script src="detail-zoom.js?v=20260712-zoom4"></script>
   <script src="studio-music.js?v=20260722"></script>
-  <script src="site-nav.js?v=20260731-orders"></script>
+  <script src="site-nav.js?v=20260810-pixels"></script>
   <script src="js/site-measurement.js?v=20260807" defer></script>
   <script>
     (() => {

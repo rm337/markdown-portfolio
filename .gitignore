@@ -7,8 +7,18 @@
 
 # Local-only working files
 working-copies/
+.private-photo-index/
+OPEN_PHOTO_INDEX.cmd
+PHOTO_INDEX_DASHBOARD_README.txt
+START_PHOTO_AUTO_INDEX.cmd
+RUN_PHOTO_AUTO_INDEX.vbs
+PUBLISH_INKSPIRATIONS_PHOTOS.cmd
+INKSPIRATIONS UPLOAD & PUBLISH.cmd
+INKSPIRATIONS_UPLOAD_PUBLISH.vbs
 studio-agents-private.html
 Inkspirations-private/
+tools/photo-indexer-repair/PHOTO_INDEX_OUTPUT/
+PHOTO_INDEX_VERIFICATION_*.txt
 
 # OS / editor noise
 .DS_Store

@@ -101,10 +101,35 @@ if (fs.existsSync(flightDeckPath)) {
   for (const entry of [...(flightDeck.paths || []), ...(flightDeck.tracks || [])]) checkFile("index.html", entry.url, "data/flight-deck-tracks.json listening path");
 }
 
+const photographyManifestPath = path.join(root, "data", "photography-manifest.json");
+if (fs.existsSync(photographyManifestPath)) {
+  const manifest = JSON.parse(fs.readFileSync(photographyManifestPath, "utf8")), ids = new Set(), images = new Set();
+  for (const item of manifest.items || []) {
+    if (item.publicationStatus !== "published" || item.approvalStatus !== "published") errors.push(`data/photography-manifest.json: unapproved photography item is public: ${item.id || "unknown"}`);
+    if (ids.has(item.id) || images.has(item.image)) errors.push(`data/photography-manifest.json: duplicate public photography item: ${item.id || item.image}`);
+    ids.add(item.id); images.add(item.image);
+    if (/(?:^|[\s("'=])[a-z]:[\\/]|^\\\\|file:\/\//i.test(JSON.stringify(item))) errors.push(`data/photography-manifest.json: private path found in ${item.id || "item"}`);
+    if (item.image) checkFile("index.html", item.image, "photography manifest image");
+  }
+}
+
+const studioResourcesPath = path.join(root, "data", "studio-resources.json");
+if (fs.existsSync(studioResourcesPath)) {
+  const resources = JSON.parse(fs.readFileSync(studioResourcesPath, "utf8"));
+  if (!resources.disclosure) errors.push("data/studio-resources.json: affiliate disclosure is required");
+  for (const category of resources.categories || []) for (const item of category.items || []) {
+    if (item.url && item.approved !== true) errors.push(`data/studio-resources.json: unapproved resource URL: ${item.name || category.id}`);
+    if (item.url && !/^https:\/\//i.test(item.url)) errors.push(`data/studio-resources.json: resource URL must use HTTPS: ${item.name || category.id}`);
+  }
+}
+
+const siteNavSource = fs.readFileSync(path.join(root, "site-nav.js"), "utf8");
+if (siteNavSource.includes("removePublicSalesOptions")) errors.push("site-nav.js: destructive shop-route removal logic is still present");
+
 function walk(directory, predicate) {
   const results = [];
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-    if ([".git", "node_modules", "private"].includes(entry.name)) continue;
+    if (entry.name.startsWith(".") || ["node_modules", "private"].includes(entry.name)) continue;
     const full = path.join(directory, entry.name);
     if (entry.isDirectory()) results.push(...walk(full, predicate));
     else if (predicate(full)) results.push(path.relative(root, full));

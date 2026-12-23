@@ -24,6 +24,7 @@ REPORTS
 - 05_SCAN_NOTES.csv: inaccessible paths, skipped reparse points, and warnings
 - 06_DRIVE_SUMMARY.csv: per-drive totals
 - 07_EXTENSION_SUMMARY.csv: extension totals
+- 08_UPLOAD_READY_MANIFEST_TEMPLATE.csv: selection worksheet with ownership/review status
 - PHOTO_GALLERY.html: private searchable visual gallery
 - SCAN_STATUS.log: durable live-progress history
 
@@ -33,4 +34,7 @@ SAFETY
 - The output folder is excluded from scanning.
 - Reparse points are skipped to prevent loops.
 - No indexed image is automatically approved for publication or sale.
+- The private gallery can select eligible images and export an upload CSV.
+- Files under _excluded_not_owned are blocked from selection.
+- Files under _review remain held until Robert reviews them.
 - AI flags are review flags only. Robert makes every final decision.

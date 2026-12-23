@@ -28,7 +28,11 @@ http.createServer((request, response) => {
     const relative = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
     const file = path.resolve(root, relative);
     const privatePath = relative.replaceAll("\\", "/").toLowerCase();
-    if (!file.startsWith(root + path.sep) || privatePath.includes("/private/")) {
+    const pathParts = privatePath.split("/");
+    const localOnly = pathParts.some((part) => part.startsWith("."))
+      || privatePath.includes("/private/")
+      || ["open_photo_index.cmd", "start_photo_auto_index.cmd", "run_photo_auto_index.vbs", "photo_index_dashboard_readme.txt"].includes(privatePath);
+    if (!file.startsWith(root + path.sep) || localOnly) {
       response.writeHead(403).end("Forbidden");
       return;
     }

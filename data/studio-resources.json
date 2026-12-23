@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "updatedUtc": "2026-08-11T00:00:00.000Z",
+  "disclosure": "Inkspirations Studios may earn a commission from qualifying purchases made through clearly identified affiliate links, at no additional cost to the buyer. Recommendations remain secondary to Robert Marleton's artwork and photography.",
+  "linkPolicy": "Publish a resource link only after Robert has supplied or approved the real destination and any required affiliate relationship has been accepted. Never fabricate tracking parameters.",
+  "categories": [
+    { "id": "photography-gear", "label": "Photography Gear", "description": "Cameras, lenses, lighting, support, storage, and field tools Robert genuinely uses or approves.", "items": [] },
+    { "id": "art-supplies", "label": "Art Supplies", "description": "Materials and studio tools directly relevant to Robert's creative practice.", "items": [] },
+    { "id": "studio-life", "label": "Coffee & Studio Life", "description": "A restrained place for genuinely relevant studio-life recommendations.", "items": [] },
+    { "id": "creative-software", "label": "Creative Software", "description": "Photography, design, cataloging, and production software Robert can responsibly recommend.", "items": [] },
+    { "id": "printing-production", "label": "Printing & Production", "description": "Printing, finishing, display, packing, and production tools relevant to finished creative work.", "items": [] }
+  ]
+}

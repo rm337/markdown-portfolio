@@ -101,10 +101,18 @@ if (fs.existsSync(flightDeckPath)) {
 }
 
 const portfolioSource = fs.readFileSync(path.join(root, "portfolio.js"), "utf8");
-assert.match(portfolioSource, /Shop Prints & Products/);
-assert.match(portfolioSource, /pixels\.com\/profiles\/robert-marleton/);
+assert.match(portfolioSource, /Choose Print Provider/);
+assert.match(portfolioSource, /pricing\.html\?\$\{params\.toString\(\)\}#production-stores/);
+assert.match(portfolioSource, /params\.set\("pixels"/);
 assert.doesNotMatch(portfolioSource, /mailto:[^"'\s]*@gmail\.com/i, "Personal Gmail must not appear on the public site; use the secure contact form");
 assert.doesNotMatch(fs.readFileSync(path.join(root, "portfolio.html"), "utf8"), /protectMailLinks/);
+
+const pricingSource = fs.readFileSync(path.join(root, "pricing.html"), "utf8");
+assert.match(pricingSource, /id="selected-artwork-title"/);
+assert.match(pricingSource, /id="pixels-provider-action"/);
+assert.match(pricingSource, /id="printful-provider-action"/);
+assert.match(pricingSource, /id="printify-provider-action"/);
+assert.match(pricingSource, /safePixelsUrl/);
 
 const lightboxCss = fs.readFileSync(path.join(root, "immersive-lightbox.css"), "utf8");
 assert.match(lightboxCss, /height:\s*100dvh/);
@@ -113,6 +121,6 @@ assert.match(lightboxCss, /width:\s*100vw/);
 console.log(JSON.stringify({
   audioStartPause: "pass",
   djLinks: "pass",
-  inquiryLinks: "pass",
+  providerSelection: "pass",
   fullscreenLightboxes: "pass"
 }, null, 2));

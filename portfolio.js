@@ -1,5 +1,4 @@
-const galleryDataUrl = "portfolio.json?v=20260727-clean";
-const pixelsStoreUrl = "shop.html";
+const galleryDataUrl = "portfolio.json?v=20260810-pixels";
 const imageFolders = {
   artwork: "assets/images/artwork/",
   process: "assets/images/process/"
@@ -33,8 +32,6 @@ let lastGalleryTrigger = null;
 let searchScrollTimer = null;
 
 const siteBase = location.hostname.endsWith("github.io") ? "/markdown-portfolio/" : "";
-const artworkPageSlugs = new Set(["between-waves","blue-current-curved-wood-study","blue-field","blue-wave-wood-panel","burned-motion-razorback","electric-love-blue-variation","electric-love","lest-we-forget","love-study-title-pending","rainline-study","release","say-no-to-provoke-and-blame","small-town-teacher","submersion","sunflower-mandala","u-r-priceless","washed-out","we-are-not-descended-from-fearful-men"]);
-
 window.InkspirationsBringHomeData = Object.assign(window.InkspirationsBringHomeData || {}, {
   "roberts-poem": {
     id: "roberts-poem",
@@ -88,7 +85,7 @@ function assetPath(path) {
 function artworkPath(work) {
   const slug = String(work.title || "artwork").toLowerCase().normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  return artworkPageSlugs.has(slug) ? assetPath(`artwork/${slug}.html`) : "";
+  return assetPath(`artwork/${slug}.html`);
 }
 
 function imagePath(work, field) {
@@ -142,17 +139,27 @@ function workText(work) {
 }
 
 function askHref(work) {
-  const subject = `Inquiry about ${work.title}`;
-  const body = `Hi Robert, I am interested in ${work.title}. Please share the available print, original, or custom presentation options.`;
   return "https://form.jotform.com/262514078519057";
 }
 
+function providerHref(work) {
+  const params = new URLSearchParams({
+    artwork: work.title,
+    image: imagePath(work, "src") || imagePath(work, "thumb") || ""
+  });
+  const pixelsUrl = work.printAvailable && (work.printHref || work.printUrl);
+  if (pixelsUrl) params.set("pixels", assetPath(pixelsUrl));
+  return `pricing.html?${params.toString()}#production-stores`;
+}
+
 function primaryAction(work) {
-  if (work.printAvailable && work.printHref) return { href: assetPath(work.printHref), label: "Order a Print", external: true };
+  if (!String(work.status || "").toLowerCase().includes("reserved")) {
+    return { href: providerHref(work), label: "Choose Print Provider", external: false };
+  }
   if (String(work.status || "").toLowerCase().includes("reserved")) return { href: askHref(work), label: "Reserve This Piece", external: false };
   if (work.purchaseLabel) return { href: askHref(work), label: work.purchaseLabel, external: false };
   if (work.originalAvailable) return { href: askHref(work), label: "Bring This Piece Home", external: false };
-  return { href: assetPath(pixelsStoreUrl), label: "Shop Prints & Products", external: false };
+  return { href: "index.html#contact", label: "Ask About This Work", external: false };
 }
 
 function filtersForWorks() {
@@ -183,7 +190,10 @@ function renderGallery() {
     const medium = escapeHtml(work.medium);
     const page = artworkPath(work);
     const pageLink = page ? `<a class="mini-action" href="${page}" data-action="page">Artwork Page</a>` : "";
-    return `<article class="gallery-card photographer-card" data-position="${position}"><button class="gallery-open" type="button" data-action="details" aria-label="View details for ${title}"><span class="gallery-image-wrap"><img src="${thumb}" alt="${title}, ${medium}, by Robert Marleton." loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${full}';"></span><span class="gallery-card-copy"><span class="gallery-card-kicker">${escapeHtml(work.category)}</span><span class="gallery-card-title">${title}</span><span class="gallery-card-medium">${medium}</span></span></button><span class="gallery-card-actions"><button class="mini-action" type="button" data-action="details">View Details</button>${pageLink}<a class="mini-action" href="${assetPath(pixelsStoreUrl)}" data-action="shop">Shop Prints & Products</a></span></article>`;
+    const shopAction = String(work.status || "").toLowerCase().includes("reserved")
+      ? `<a class="mini-action" href="${escapeHtml(askHref(work))}" data-action="inquiry">Ask About This Work</a>`
+      : `<a class="mini-action" href="${escapeHtml(providerHref(work))}" data-action="shop">Choose Print Provider</a>`;
+    return `<article class="gallery-card photographer-card" data-position="${position}"><button class="gallery-open" type="button" data-action="details" aria-label="View details for ${title}"><span class="gallery-image-wrap"><img src="${thumb}" alt="${title}, ${medium}, by Robert Marleton." loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${full}';"></span><span class="gallery-card-copy"><span class="gallery-card-kicker">${escapeHtml(work.category)}</span><span class="gallery-card-title">${title}</span><span class="gallery-card-medium">${medium}</span></span></button><span class="gallery-card-actions"><button class="mini-action" type="button" data-action="details">View Details</button>${pageLink}${shopAction}</span></article>`;
   }).join("");
 }
 

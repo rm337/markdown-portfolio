@@ -23,6 +23,7 @@ $AiPath = Join-Path $RunDirectory '04_POSSIBLE_AI_REVIEW_ONLY.csv'
 $ErrorPath = Join-Path $RunDirectory '05_SCAN_NOTES.csv'
 $DriveSummaryPath = Join-Path $RunDirectory '06_DRIVE_SUMMARY.csv'
 $ExtensionSummaryPath = Join-Path $RunDirectory '07_EXTENSION_SUMMARY.csv'
+$UploadManifestPath = Join-Path $RunDirectory '08_UPLOAD_READY_MANIFEST_TEMPLATE.csv'
 $StatusPath = Join-Path $RunDirectory 'SCAN_STATUS.log'
 $SummaryPath = Join-Path $RunDirectory '00_READ_ME_FIRST.txt'
 $GalleryPath = Join-Path $RunDirectory 'PHOTO_GALLERY.html'
@@ -44,6 +45,7 @@ $editableArtworkExtensions = @('.psd', '.psb', '.ai', '.eps', '.indd', '.afphoto
 $galleryDisplayExtensions = @('.jpg', '.jpeg', '.jpe', '.png', '.gif', '.bmp', '.webp', '.svg')
 $possibleAiPattern = '(?i)(^|[\\_\- ])(ai[ _-]?generated|chatgpt|dall[ -]?e|midjourney|firefly|stable[ _-]?diffusion)([\\\._\- ]|$)'
 $header = 'RunId,ItemType,FileName,Extension,Category,Drive,FullPath,ParentFolder,SizeBytes,SizeMB,CreatedUtc,ModifiedUtc,PossibleAIMaterial,RobertApproved,SourceProtection,GalleryDisplayable'
+$uploadHeader = 'SelectedForUpload,OwnershipStatus,FileName,Extension,Category,FullPath,SizeBytes,ModifiedUtc,PossibleAIMaterial,Title,Medium,Keywords,Description'
 $utf8 = New-Object System.Text.UTF8Encoding($true)
 
 $script:photoCount = 0L
@@ -55,6 +57,7 @@ $script:directoriesExamined = 0L
 $script:noteCount = 0L
 $script:reparsePointsSkipped = 0L
 $script:galleryCount = 0L
+$script:uploadCandidateCount = 0L
 $script:galleryFirst = $true
 $script:lastStatus = Get-Date
 $script:fatalMessage = $null
@@ -67,6 +70,7 @@ $script:lightroomWriter = $null
 $script:aiWriter = $null
 $script:errorWriter = $null
 $script:galleryWriter = $null
+$script:uploadWriter = $null
 
 function CsvValue([object]$Value) {
     if ($null -eq $Value) { return '""' }
@@ -123,10 +127,18 @@ function Get-Category([string]$Extension, [bool]$IsDirectory) {
     return 'Image'
 }
 
+function Get-UploadStatus([string]$PathValue, [bool]$Displayable) {
+    if (-not $Displayable) { return 'Not browser-displayable' }
+    if ($PathValue -match '(?i)[\\/]_excluded_not_owned([\\/]|$)') { return 'Blocked - excluded or not owned' }
+    if ($PathValue -match '(?i)[\\/]_review([\\/]|$)') { return 'Review required' }
+    return 'Eligible for Robert review'
+}
+
 function Write-GalleryRecord([object]$Item, [string]$Category, [string]$Drive, [string]$Extension, [bool]$IsAi, [bool]$Displayable) {
     if ($SkipGallery -or $Item.PSIsContainer) { return }
     $sourceUri = $null
     try { $sourceUri = ([System.Uri]$Item.FullName).AbsoluteUri } catch { $sourceUri = $Item.FullName }
+    $uploadStatus = Get-UploadStatus $Item.FullName $Displayable
     $json = '{' +
         '"name":' + (JsValue $Item.Name) + ',' +
         '"extension":' + (JsValue $Extension) + ',' +
@@ -137,12 +149,22 @@ function Write-GalleryRecord([object]$Item, [string]$Category, [string]$Drive, [
         '"sizeBytes":' + ([string]$Item.Length) + ',' +
         '"modifiedUtc":' + (JsValue $Item.LastWriteTimeUtc.ToString('o')) + ',' +
         '"possibleAi":' + ($(if ($IsAi) { 'true' } else { 'false' })) + ',' +
-        '"displayable":' + ($(if ($Displayable) { 'true' } else { 'false' })) +
+        '"displayable":' + ($(if ($Displayable) { 'true' } else { 'false' })) + ',' +
+        '"uploadStatus":' + (JsValue $uploadStatus) +
         '}'
     if (-not $script:galleryFirst) { $script:galleryWriter.WriteLine(',') }
     $script:galleryWriter.Write($json)
     $script:galleryFirst = $false
     $script:galleryCount++
+
+    if ($Displayable) {
+        $manifestValues = @(
+            'No', $uploadStatus, $Item.Name, $Extension, $Category, $Item.FullName, [long]$Item.Length,
+            $Item.LastWriteTimeUtc.ToString('o'), $IsAi, '', '', '', ''
+        )
+        $script:uploadWriter.WriteLine((($manifestValues | ForEach-Object { CsvValue $_ }) -join ','))
+        $script:uploadCandidateCount++
+    }
 }
 
 function Write-IndexedItem([object]$Item, [string]$Extension, [string]$Category, [bool]$IsDirectory) {
@@ -181,6 +203,7 @@ function Write-IndexedItem([object]$Item, [string]$Extension, [string]$Category,
     if (($script:totalCount % 250) -eq 0) {
         $script:indexWriter.Flush(); $script:photoWriter.Flush(); $script:lightroomWriter.Flush(); $script:aiWriter.Flush()
         if ($script:galleryWriter) { $script:galleryWriter.Flush() }
+        if ($script:uploadWriter) { $script:uploadWriter.Flush() }
     }
 }
 
@@ -200,9 +223,9 @@ function Write-GalleryShell {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Inkspirations Studios - Private Photo Index</title>
 <style>
-:root{color-scheme:dark;font-family:Segoe UI,system-ui,sans-serif;background:#111;color:#eee}*{box-sizing:border-box}body{margin:0}header,main{width:min(1500px,calc(100% - 2rem));margin:auto}header{padding:2rem 0 1rem}h1{margin:.2rem 0;font:500 clamp(2rem,5vw,4rem) Georgia,serif}.notice{color:#e7b07a}.controls{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:2fr repeat(4,1fr);gap:.7rem;padding:1rem;background:#171513f2;border:1px solid #51463c;border-radius:1rem}label{display:grid;gap:.3rem;color:#baa894;font-size:.75rem;text-transform:uppercase}input,select{padding:.65rem;border:1px solid #5b4c40;border-radius:.5rem;background:#26211d;color:#fff}.summary{padding:1rem 0}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;padding-bottom:4rem}.card{overflow:hidden;background:#1b1816;border:1px solid #443a32;border-radius:.8rem}.frame{aspect-ratio:4/3;display:grid;place-items:center;background:#090909;color:#756a60;position:relative}.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.body{padding:.9rem}h2{font:500 1.1rem Georgia,serif;margin:.4rem 0}.path{overflow-wrap:anywhere;color:#9d9084;font-size:.72rem}.chips{display:flex;gap:.3rem;flex-wrap:wrap}.chip{padding:.2rem .45rem;border-radius:999px;background:#382e27;color:#e4c79f;font-size:.65rem;text-transform:uppercase}.danger{background:#582925;color:#ffd4cf}.approval{color:#e2a476;font-size:.7rem;border-top:1px solid #3d352e;padding-top:.6rem}@media(max-width:850px){.controls{position:static;grid-template-columns:1fr 1fr}}@media(max-width:520px){.controls{grid-template-columns:1fr}}
-</style></head><body><header><p>Inkspirations Intelligence Vault - Private read-only index</p><h1>Complete Photo &amp; Lightroom Gallery</h1><p class="notice">No file shown here is approved for publication, Pixels/Fine Art America, or sale. AI flags require human review. Robert makes every final decision.</p></header><main><section class="controls"><label>Search<input id="q" type="search" placeholder="Filename, path, category..."></label><label>Drive<select id="drive"><option value="">All drives</option></select></label><label>Category<select id="category"><option value="">All categories</option></select></label><label>Extension<select id="extension"><option value="">All extensions</option></select></label><label>Status<select id="status"><option value="">All records</option><option value="displayable">Visual preview available</option><option value="ai">Possible AI review</option></select></label></section><div class="summary"><strong id="count">Loading index...</strong> <span id="note"></span></div><section id="gallery" class="gallery"></section></main><script src="GALLERY_DATA.js"></script><script>
-const rows=window.PHOTO_INDEX_DATA||[],max=500,$=id=>document.getElementById(id),controls=['q','drive','category','extension','status'].map($);function options(id,values){for(const value of [...new Set(values)].sort())$(id).add(new Option(value,value))}options('drive',rows.map(x=>x.drive));options('category',rows.map(x=>x.category));options('extension',rows.map(x=>x.extension));function matches(x){const q=$('q').value.trim().toLowerCase();if(q&&![x.name,x.path,x.category,x.extension].join(' ').toLowerCase().includes(q))return false;if($('drive').value&&x.drive!==$('drive').value)return false;if($('category').value&&x.category!==$('category').value)return false;if($('extension').value&&x.extension!==$('extension').value)return false;if($('status').value==='displayable'&&!x.displayable)return false;if($('status').value==='ai'&&!x.possibleAi)return false;return true}function render(){const found=rows.filter(matches);$('count').textContent=found.length.toLocaleString()+' matching records';$('note').textContent=found.length>max?'Showing first '+max+' for browser performance.':'';$('gallery').replaceChildren(...found.slice(0,max).map(x=>{const card=document.createElement('article');card.className='card';const visual=x.displayable?`<img loading="lazy" src="${x.sourceUri}" alt="">`:'Preview unavailable';card.innerHTML=`<div class="frame">${visual}</div><div class="body"><div class="chips"><span class="chip">${x.category}</span>${x.possibleAi?'<span class="chip danger">Possible AI</span>':''}</div><h2></h2><p class="path"></p><p>${x.extension} - ${Number(x.sizeBytes).toLocaleString()} bytes - ${x.modifiedUtc}</p><p class="approval">Private - Not approved for publication or sale</p></div>`;card.querySelector('h2').textContent=x.name;card.querySelector('.path').textContent=x.path;return card}))}for(const c of controls)c.addEventListener(c.id==='q'?'input':'change',render);render();
+:root{color-scheme:dark;font-family:Segoe UI,system-ui,sans-serif;background:#111;color:#eee}*{box-sizing:border-box}body{margin:0}header,main{width:min(1500px,calc(100% - 2rem));margin:auto}header{padding:2rem 0 1rem}h1{margin:.2rem 0;font:500 clamp(2rem,5vw,4rem) Georgia,serif}.notice{color:#e7b07a}.controls{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:2fr repeat(4,1fr) 2fr;gap:.7rem;padding:1rem;background:#171513f2;border:1px solid #51463c;border-radius:1rem}label{display:grid;gap:.3rem;color:#baa894;font-size:.75rem;text-transform:uppercase}input,select,button{padding:.65rem;border:1px solid #5b4c40;border-radius:.5rem;background:#26211d;color:#fff}.selection-actions{display:flex;align-items:end;gap:.45rem;flex-wrap:wrap}.selection-actions button{cursor:pointer}.summary{padding:1rem 0}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;padding-bottom:4rem}.card{overflow:hidden;background:#1b1816;border:1px solid #443a32;border-radius:.8rem}.card.selected{border-color:#66d4b5;box-shadow:0 0 0 2px #66d4b533}.frame{aspect-ratio:4/3;display:grid;place-items:center;background:#090909;color:#756a60;position:relative}.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.body{padding:.9rem}h2{font:500 1.1rem Georgia,serif;margin:.4rem 0}.path{overflow-wrap:anywhere;color:#9d9084;font-size:.72rem}.chips{display:flex;gap:.3rem;flex-wrap:wrap}.chip{padding:.2rem .45rem;border-radius:999px;background:#382e27;color:#e4c79f;font-size:.65rem;text-transform:uppercase}.danger{background:#582925;color:#ffd4cf}.review{background:#56421d;color:#ffe3a3}.eligible{background:#164a3e;color:#bdf8e7}.select-upload{display:flex;align-items:center;gap:.55rem;margin:.75rem 0;color:#d8f8ef;font-size:.78rem}.select-upload input{width:1.15rem;height:1.15rem}.approval{color:#e2a476;font-size:.7rem;border-top:1px solid #3d352e;padding-top:.6rem}@media(max-width:1050px){.controls{position:static;grid-template-columns:1fr 1fr}}@media(max-width:520px){.controls{grid-template-columns:1fr}}
+</style></head><body><header><p>Inkspirations Intelligence Vault - Private read-only index</p><h1>Complete Photo &amp; Lightroom Gallery</h1><p class="notice">Review and select only work Robert owns and approves. Items in _excluded_not_owned are blocked. Items in _review cannot be selected until reviewed.</p></header><main><section class="controls"><label>Search<input id="q" type="search" placeholder="Filename, path, category..."></label><label>Drive<select id="drive"><option value="">All drives</option></select></label><label>Category<select id="category"><option value="">All categories</option></select></label><label>Extension<select id="extension"><option value="">All extensions</option></select></label><label>Status<select id="status"><option value="">All records</option><option value="eligible">Eligible for review</option><option value="review">Review required</option><option value="blocked">Blocked / not owned</option><option value="displayable">Visual preview available</option><option value="ai">Possible AI review</option></select></label><div class="selection-actions"><button id="selectVisible" type="button">Select visible eligible</button><button id="clearSelection" type="button">Clear</button><button id="exportSelection" type="button">Export upload CSV</button></div></section><div class="summary"><strong id="count">Loading index...</strong> <span id="note"></span> <strong id="selectedCount">0 selected</strong></div><section id="gallery" class="gallery"></section></main><script src="GALLERY_DATA.js"></script><script>
+const rows=window.PHOTO_INDEX_DATA||[],max=500,$=id=>document.getElementById(id),storageKey='inkspirations-upload-selection-v1',selected=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]')),controls=['q','drive','category','extension','status'].map($);function options(id,values){for(const value of [...new Set(values)].sort())$(id).add(new Option(value,value))}options('drive',rows.map(x=>x.drive));options('category',rows.map(x=>x.category));options('extension',rows.map(x=>x.extension));const eligible=x=>x.displayable&&x.uploadStatus==='Eligible for Robert review'&&!x.possibleAi;function matches(x){const q=$('q').value.trim().toLowerCase();if(q&&![x.name,x.path,x.category,x.extension,x.uploadStatus].join(' ').toLowerCase().includes(q))return false;if($('drive').value&&x.drive!==$('drive').value)return false;if($('category').value&&x.category!==$('category').value)return false;if($('extension').value&&x.extension!==$('extension').value)return false;const s=$('status').value;if(s==='displayable'&&!x.displayable)return false;if(s==='ai'&&!x.possibleAi)return false;if(s==='eligible'&&!eligible(x))return false;if(s==='review'&&x.uploadStatus!=='Review required')return false;if(s==='blocked'&&!x.uploadStatus.startsWith('Blocked'))return false;return true}function save(){localStorage.setItem(storageKey,JSON.stringify([...selected]));$('selectedCount').textContent=selected.size.toLocaleString()+' selected'}function render(){const found=rows.filter(matches);$('count').textContent=found.length.toLocaleString()+' matching records';$('note').textContent=found.length>max?'Showing first '+max+' for browser performance.':'';$('gallery').replaceChildren(...found.slice(0,max).map(x=>{const card=document.createElement('article');card.className='card'+(selected.has(x.path)?' selected':'');const visual=x.displayable?`<img loading="lazy" src="${x.sourceUri}" alt="">`:'Preview unavailable';const statusClass=x.uploadStatus.startsWith('Blocked')?'danger':x.uploadStatus==='Review required'?'review':'eligible';const picker=eligible(x)?`<label class="select-upload"><input type="checkbox" ${selected.has(x.path)?'checked':''}>Approve for upload manifest</label>`:'';card.innerHTML=`<div class="frame">${visual}</div><div class="body"><div class="chips"><span class="chip">${x.category}</span><span class="chip ${statusClass}">${x.uploadStatus}</span>${x.possibleAi?'<span class="chip danger">Possible AI</span>':''}</div><h2></h2><p class="path"></p><p>${x.extension} - ${Number(x.sizeBytes).toLocaleString()} bytes - ${x.modifiedUtc}</p>${picker}<p class="approval">Private index - selection creates a manifest only; it does not upload automatically.</p></div>`;card.querySelector('h2').textContent=x.name;card.querySelector('.path').textContent=x.path;const checkbox=card.querySelector('input[type=checkbox]');if(checkbox)checkbox.addEventListener('change',()=>{checkbox.checked?selected.add(x.path):selected.delete(x.path);save();render()});return card}));save()}for(const c of controls)c.addEventListener(c.id==='q'?'input':'change',render);$('selectVisible').addEventListener('click',()=>{for(const x of rows.filter(matches).slice(0,max))if(eligible(x))selected.add(x.path);render()});$('clearSelection').addEventListener('click',()=>{selected.clear();render()});$('exportSelection').addEventListener('click',()=>{const chosen=rows.filter(x=>selected.has(x.path)&&eligible(x));if(!chosen.length){alert('Select at least one eligible image first.');return}const quote=v=>'"'+String(v??'').replaceAll('"','""')+'"';const header=['SelectedForUpload','FileName','FullPath','Extension','Category','SizeBytes','ModifiedUtc','Title','Medium','Keywords','Description'];const lines=[header.map(quote).join(','),...chosen.map(x=>['Yes',x.name,x.path,x.extension,x.category,x.sizeBytes,x.modifiedUtc,'','','',''].map(quote).join(','))];const blob=new Blob([lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='INKSPIRATIONS_APPROVED_UPLOAD_MANIFEST.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});render();
 </script></body></html>
 '@
     Set-Content -LiteralPath $GalleryPath -Value $html -Encoding UTF8
@@ -241,6 +264,7 @@ function Write-FinalReports([datetime]$Started, [string[]]$ScanRoots, [bool]$Suc
         $LightroomPath = $script:lightroomCount + 1
         $AiPath = $script:aiCount + 1
         $ErrorPath = $script:noteCount + 1
+        $UploadManifestPath = $script:uploadCandidateCount + 1
     }
     $verification = New-Object System.Collections.Generic.List[string]
     $verified = $true
@@ -274,6 +298,7 @@ Lightroom catalogs/support assets indexed: $script:lightroomCount
 Total matching records: $script:totalCount
 Possible AI-material flags for review: $script:aiCount
 Gallery records: $script:galleryCount
+Upload-manifest candidates: $script:uploadCandidateCount
 
 CSV VERIFICATION
 $($verification -join "`r`n")
@@ -285,6 +310,8 @@ SAFETY
 - Reparse points were skipped to prevent loops.
 - AI flags are conservative review flags, not conclusions.
 - No record is approved for publication, upload, Pixels/Fine Art America, or sale.
+- 08_UPLOAD_READY_MANIFEST_TEMPLATE.csv is a review/selection worksheet, not an automatic approval.
+- Items under _excluded_not_owned are blocked; items under _review require review.
 - Robert makes every final creative and commercial decision.
 
 INTERRUPTION RECOVERY
@@ -319,6 +346,7 @@ try {
     $script:lightroomWriter = New-Object System.IO.StreamWriter($LightroomPath, $false, $utf8)
     $script:aiWriter = New-Object System.IO.StreamWriter($AiPath, $false, $utf8)
     $script:errorWriter = New-Object System.IO.StreamWriter($ErrorPath, $false, $utf8)
+    $script:uploadWriter = New-Object System.IO.StreamWriter($UploadManifestPath, $false, $utf8)
     if (-not $SkipGallery) {
         $script:galleryWriter = New-Object System.IO.StreamWriter($GalleryDataPath, $false, $utf8)
         $script:galleryWriter.WriteLine('window.PHOTO_INDEX_DATA = [')
@@ -328,6 +356,7 @@ try {
     $script:lightroomWriter.WriteLine($header)
     $script:aiWriter.WriteLine($header)
     $script:errorWriter.WriteLine('RunId,Drive,NoteType,Path,Message')
+    $script:uploadWriter.WriteLine($uploadHeader)
 
     if (-not $Roots -or $Roots.Count -eq 0) {
         $Roots = @(Get-PSDrive -PSProvider FileSystem |
@@ -424,7 +453,7 @@ try {
     $script:fatalMessage = $_.Exception.Message
     try { Write-Status ('FATAL ERROR: ' + $script:fatalMessage) Red } catch { Write-Host ('FATAL ERROR: ' + $script:fatalMessage) -ForegroundColor Red }
 } finally {
-    foreach ($writerName in @('indexWriter', 'photoWriter', 'lightroomWriter', 'aiWriter', 'errorWriter')) {
+    foreach ($writerName in @('indexWriter', 'photoWriter', 'lightroomWriter', 'aiWriter', 'errorWriter', 'uploadWriter')) {
         $writer = Get-Variable -Name $writerName -Scope Script -ValueOnly -ErrorAction SilentlyContinue
         if ($writer) { try { $writer.Flush(); $writer.Dispose() } catch {} }
     }

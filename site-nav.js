@@ -2,7 +2,6 @@
   "use strict";
 
   const originalScrollTo = window.scrollTo.bind(window);
-  const ROBERT_PIXELS_PROFILE = "https://pixels.com/profiles/robert-marleton";
   const CONTACT_PAGE = "index.html#contact";
   const REQUEST_SERVICES_URL = "https://form.jotform.com/263066671685063";
   const ORDER_ARTWORK_URL = "https://form.jotform.com/262514078519057";
@@ -19,9 +18,6 @@
 
   const enforceRobertPixelsLinks = (root = document) => {
     root.querySelectorAll?.('a[href*="pixels.com"], a[href*="fineartamerica.com"]').forEach((link) => {
-      if (link.closest(".gallery-card")) return;
-      if (link.id === "modalPrimaryAction") return;
-      link.href = ROBERT_PIXELS_PROFILE;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
     });
@@ -29,6 +25,11 @@
 
   const routePersonalEmailLinksToStudio = (root = document) => {
     root.querySelectorAll?.('a[href^="mailto:"]').forEach((link) => {
+      const headerLink = Boolean(link.closest("header, .site-header, .brand, .brand-lockup"));
+      if (headerLink && /ask about this piece/i.test(link.textContent || "")) {
+        link.remove();
+        return;
+      }
       link.href = REQUEST_SERVICES_URL;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
@@ -80,14 +81,13 @@
 
   const protectArtworkExperience = (root = document) => {
     root.querySelectorAll?.('.gallery-card a[href*="pixels.com"], .gallery-card a[href*="fineartamerica.com"]').forEach((link) => {
-      link.remove();
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
     });
 
     const modalAction = document.getElementById("modalPrimaryAction");
     if (modalAction && isMarketplaceUrl(modalAction.getAttribute("href"))) {
-      modalAction.href = ORDER_ARTWORK_URL;
       modalAction.target = "_blank";
-      modalAction.textContent = "Ask About This Piece";
       modalAction.rel = "noopener noreferrer";
     }
   };
@@ -110,7 +110,6 @@
           protectArtworkExperience(node);
           routePersonalEmailLinksToStudio(node);
           if (node.matches?.('a[href*="pixels.com"], a[href*="fineartamerica.com"]') && !node.closest(".gallery-card") && node.id !== "modalPrimaryAction") {
-            node.href = ROBERT_PIXELS_PROFILE;
             node.target = "_blank";
             node.rel = "noopener noreferrer";
           }
@@ -166,47 +165,6 @@
     }
 
     document.body.appendChild(field);
-  };
-
-  const removePublicSalesOptions = () => {
-    const salesSelectors = [
-      'a[href*="pricing.html"]',
-      'a[href*="coasters-tiles.html"]',
-      'a[href*="merch-foundry.html"]',
-      'a[href*="#functional-art"]',
-      '#functional'
-    ];
-
-    document.querySelectorAll(salesSelectors.join(",")).forEach((element) => {
-      const removableCard = element.closest(".world-card, .room-card, .work-card, .asset-slot");
-      (removableCard || element).remove();
-    });
-
-    document.querySelectorAll("section, article, div").forEach((element) => {
-      const text = element.textContent?.trim().toLowerCase() || "";
-      const isProductBlock =
-        text.includes("coaster sets") ||
-        text.includes("blue current coasters") ||
-        text.includes("pricing & orders") ||
-        text.includes("purchase options for shades of blue");
-      if (isProductBlock && element.closest("main")) {
-        const specific = element.closest("section, article, .world-card, .room-card, .asset-slot");
-        if (specific && specific !== document.querySelector("main")) specific.remove();
-      }
-    });
-
-    const replacements = new Map([
-      ["A focused public portfolio for artwork, creative direction, brand presentation, and functional art concepts.", "A focused public portfolio for artwork, creative direction, brand presentation, photography, and visual storytelling."],
-      ["The visitor sees the artwork first, then the studio identity, creative direction, writing, functional art, and ways to order.", "The visitor sees the artwork first, followed by studio identity, creative direction, writing, and atmospheric experiences."],
-      ["Open a card to see the piece larger, read the portfolio note, and use Pricing & Orders for available formats.", "Open a card to see the piece larger and read the portfolio note."],
-      ["Studio rooms, writing paths, atmosphere, and acquisition routes are gathered here after the main portfolio.", "Studio rooms, writing paths, and atmosphere are gathered here after the main portfolio."],
-      ["Original Poetry · Available for Purchase", "Original Poetry"]
-    ]);
-
-    document.querySelectorAll("p, span, h1, h2, h3, strong, small").forEach((element) => {
-      const current = element.textContent?.trim();
-      if (replacements.has(current)) element.textContent = replacements.get(current);
-    });
   };
 
   const cleanPublicGallery = () => {
@@ -361,10 +319,7 @@
       clickedUrl = null;
     }
 
-    if (clickedUrl && (/(^|\.)pixels\.com$/i.test(clickedUrl.hostname) || /(^|\.)fineartamerica\.com$/i.test(clickedUrl.hostname))) {
-      link.href = ROBERT_PIXELS_PROFILE;
-      return;
-    }
+    if (clickedUrl && (/(^|\.)pixels\.com$/i.test(clickedUrl.hostname) || /(^|\.)fineartamerica\.com$/i.test(clickedUrl.hostname))) return;
 
     if (event.defaultPrevented || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (link.target === "_blank" || link.hasAttribute("download")) return;

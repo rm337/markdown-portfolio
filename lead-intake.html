@@ -39,8 +39,8 @@ input:focus,textarea:focus,select:focus{border-color:rgba(85,220,255,.72);box-sh
 </nav>
 <main class="shell">
   <section class="hero">
-    <p class="kicker">Commission Request</p>
-    <h1>Tell Robert what you are imagining.</h1>
+    <p class="kicker" id="leadKicker">Commission Request</p>
+    <h1 id="leadHeading">Tell Robert what you are imagining.</h1>
     <p>Use this quiet path for commissions, print questions, brush questions, collaboration ideas, custom rooms, or a simple hello. Your note stays with the studio and can be sent directly to Robert.</p>
   </section>
   <section class="grid">
@@ -48,6 +48,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(85,220,255,.72);box-sh
       <div class="field">
         <label for="leadType">Inquiry Type</label>
         <select id="leadType" name="leadType">
+          <option>Artwork Inquiry</option>
           <option>Commission</option>
           <option>Print / Collecting</option>
           <option>Fluid Soul Brushes</option>
@@ -68,13 +69,13 @@ input:focus,textarea:focus,select:focus{border-color:rgba(85,220,255,.72);box-sh
       </div>
       <div class="field"><label for="leadMessage">Details</label><textarea id="leadMessage" name="leadMessage" maxlength="1200" required placeholder="What should Robert know before replying?"></textarea></div>
       <div class="actions">
-        <button class="btn primary" type="submit">Send Request</button>
+        <button class="btn primary" type="submit">Save Draft</button>
         <button class="btn" type="button" id="copyLead" hidden>Copy Studio Record</button>
         <button class="btn" type="button" id="downloadLead" hidden>Download Studio Record</button>
-        <button class="btn warn" type="button" id="emailLead">Email Robert</button>
+        <button class="btn warn" type="button" id="emailLead">Open Secure Form</button>
       </div>
       <div class="status" id="leadStatus" aria-live="polite"></div>
-      <p class="note">If the form cannot send from your browser, use Email Robert and your message will open in your email app.</p>
+      <p class="note">To reach Robert, press Open Secure Form. You can paste your message there.</p>
     </form>
     <aside class="panel">
       <span class="pill" id="relayState" hidden>Studio Connection Ready</span>
@@ -95,6 +96,21 @@ input:focus,textarea:focus,select:focus{border-color:rgba(85,220,255,.72);box-sh
   const copyButton = document.getElementById("copyLead");
   const downloadButton = document.getElementById("downloadLead");
   const emailButton = document.getElementById("emailLead");
+  const incoming = new URLSearchParams(location.search);
+
+  function prefillInquiry(){
+    const type = api.clean(incoming.get("type"));
+    const interest = api.clean(incoming.get("interest"));
+    const message = api.clean(incoming.get("message"));
+    const typeField = document.getElementById("leadType");
+    if(type && [...typeField.options].some(option => option.value === type)) typeField.value = type;
+    if(interest) document.getElementById("leadInterest").value = interest;
+    if(message) document.getElementById("leadMessage").value = message;
+    if(interest){
+      document.getElementById("leadKicker").textContent = "Artwork Inquiry";
+      document.getElementById("leadHeading").textContent = `Ask about ${interest}.`;
+    }
+  }
 
   relayState.textContent = "Studio Connection Ready";
 
@@ -109,7 +125,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(85,220,255,.72);box-sh
       budget:api.clean(document.getElementById("leadBudget").value),
       timeline:api.clean(document.getElementById("leadTimeline").value),
       message:api.clean(document.getElementById("leadMessage").value),
-      source:"Commission request page",
+      source:api.clean(incoming.get("source")) || "Commission request page",
       page:location.href,
       createdAt:new Date().toISOString()
     };
@@ -138,9 +154,9 @@ input:focus,textarea:focus,select:focus{border-color:rgba(85,220,255,.72);box-sh
     render();
     try{
       const result = await api.postLead(lead);
-      status.textContent = result.ok ? "Your request has been saved and sent." : "Your request is saved here. Use Email Robert if you want to send it now.";
+      status.textContent = result.ok ? "Your request has been saved and sent." : "Not sent yet. Your request is saved on this device only. Press Open Secure Form to send it to Robert.";
     }catch(error){
-      status.textContent = "Your request is saved here. Use Email Robert if you want to send it now.";
+      status.textContent = "Not sent yet. Your request is saved on this device only. Press Open Secure Form to send it to Robert.";
     }
   }
 
@@ -168,6 +184,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(85,220,255,.72);box-sh
     window.location.href = api.mailtoUrl(lead);
   });
 
+  prefillInquiry();
   render();
 })();
 </script>
