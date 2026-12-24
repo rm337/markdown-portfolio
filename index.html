@@ -560,6 +560,19 @@
 .door-x{display:block;padding:20px 22px 24px}.door-x strong{display:block;font-size:24px;line-height:1.2}.door-x span{display:block;margin-top:6px;color:#c3c9d3;font-size:16px;line-height:1.45}
 .door-g a:hover strong{text-decoration:underline;text-underline-offset:4px}.door-g a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:700px){.door{padding:92px 16px 20px}.door h2{margin-bottom:16px}.door-g{grid-template-columns:1fr;grid-auto-rows:1fr;gap:12px}.door-g a{flex-direction:row;min-height:150px}.door-p{flex:0 0 50%}.door-x{align-self:center;padding:14px 16px}.door-x strong{font-size:20px}.door-x span{font-size:15px}}
+/* Homepage only: a shorter front door, so the shop shows on the first screen */
+main>.door{min-height:0;padding-bottom:28px}main>.door .door-g a{min-height:0}main>.door .door-p{flex:none;aspect-ratio:16/9}main>.door .door-p img{object-position:50% 50%}main>.door .door-y{font-size:clamp(28px,6vw,92px)}main>.door .door-t{font-size:clamp(20px,4.6vw,72px)}
+@media(max-width:700px){main>.door h2{font-size:28px;margin-bottom:12px}main>.door .door-g{grid-template-columns:repeat(3,1fr);grid-auto-rows:auto;gap:8px}main>.door .door-g a{flex-direction:column}main>.door .door-p{aspect-ratio:4/3}main>.door .door-x{align-self:stretch;padding:10px 8px 12px}main>.door .door-x strong{font-size:14px}main>.door .door-x span{display:none}}
+.buy{position:relative;z-index:1;padding:28px clamp(16px,4vw,64px) 56px;background:#0b0d10;color:#f7efdf;font-family:Inter,ui-sans-serif,system-ui,Arial,sans-serif}.buy *{box-sizing:border-box}
+.buy h2{margin:0 0 20px;max-width:none;color:#f7efdf;font-family:inherit;font-size:clamp(28px,4vw,52px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.buy-g{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.buy-g a{display:flex;flex-direction:column;overflow:hidden;border-radius:12px;background:#171c25;color:#f7efdf;text-decoration:none}
+.buy-g img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.buy-x{display:flex;flex:1;flex-direction:column;padding:16px 18px 18px}.buy-x strong{font-size:20px;line-height:1.2}.buy-x span{margin:6px 0 16px;color:#c3c9d3;font-size:16px;line-height:1.45}
+.buy-x b{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:auto;border-radius:6px;background:#0174F3;color:#fff;font-size:16px;font-weight:800;text-align:center}
+.buy-g a:hover b{background:#0563cf}.buy-g a:focus-visible{outline:3px solid #fff;outline-offset:3px}.buy p{margin:18px 0 0;max-width:70ch;color:#c3c9d3;font-size:16px;line-height:1.5}.buy p a{color:#fff}
+@media(max-width:1000px){.buy-g{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.buy{padding:4px 16px 40px}.buy h2{margin-bottom:12px}.buy-g{gap:10px}.buy-x{padding:12px}.buy-x strong{font-size:16px}.buy-x span{margin-bottom:12px;font-size:14px}.buy-x b{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.door-p img{transition:none}.door-g a:hover img{transform:none}}
 </style>
 <style>.nav{top:var(--isw-top,44px)}</style>
@@ -585,10 +598,16 @@
   <script>(()=>{const n=document.querySelector(".nav"),f=()=>n.style.setProperty("--isw-top",Math.max(0,44-scrollY)+"px");addEventListener("scroll",f,{passive:true});f()})();</script>
   <main id="main-content">
 <section class="door" aria-labelledby="door-title"><h2 id="door-title">Pick where to go.</h2><div class="door-g">
-<a href="#top"><span class="door-p"><img src="assets/images/front-door-ink-letters.webp" alt="" style="object-position:50% 50%"></span><span class="door-x"><strong>Inkspirations Studios</strong><span>Original art, lettering and design.</span></span></a>
+<a href="#top"><span class="door-p"><img src="assets/images/front-door-ink.webp" alt=""></span><span class="door-x"><strong>Inkspirations Studios</strong><span>Original art, lettering and design.</span></span></a>
 <a href="https://inksults.ink/#enter"><span class="door-p door-y" aria-hidden="true"><span>YU<i>/</i><b>CK</b></span></span><span class="door-x"><strong>InkSults</strong><span>Wordplay made to be worn.</span></span></a>
 <a href="https://teksmex.com/#enter"><span class="door-p door-t" aria-hidden="true">TEKS<br>MEX</span><span class="door-x"><strong>TEKS MEX</strong><span>Art supplies and Java Jive coffee.</span></span></a>
 </div></section>
+<section class="buy" id="shop" aria-labelledby="buy-title"><h2 id="buy-title">Things to buy.</h2><div class="buy-g">
+<a href="https://form.jotform.com/263066671685063" target="_blank" rel="noopener noreferrer"><img src="assets/images/shop-front/word-search-bookmarks.webp" alt="Three word search bookmarks" width="800" height="600"><span class="buy-x" style="margin:0"><strong>Word search bookmarks</strong><span>Bible or just for fun. Each one hides a secret message.</span><b>Request yours</b></span></a>
+<a href="https://form.jotform.com/263066671685063" target="_blank" rel="noopener noreferrer"><img src="assets/images/shop-front/greeting-cards.webp" alt="Three funny greeting cards" width="800" height="600"><span class="buy-x" style="margin:0"><strong>Greeting cards</strong><span>Wordplay on the front, the punchline inside.</span><b>Request yours</b></span></a>
+<a href="pricing.html#pricing"><img src="assets/images/wall-feature/open-road.jpg" alt="Open Road, a black and white photograph" width="800" height="600"><span class="buy-x" style="margin:0"><strong>Photo prints</strong><span>Paper prints of photographs and artwork. From $35.</span><b>Choose a print</b></span></a>
+<a href="https://pixels.com/profiles/inkspirationstudios" target="_blank" rel="noopener noreferrer"><img src="assets/images/wall-feature/electric-bloom.jpg" alt="Electric Bloom artwork" width="800" height="600"><span class="buy-x" style="margin:0"><strong>Wall art and gifts</strong><span>Order now through my Pixels store.</span><b>Shop on Pixels</b></span></a>
+</div><p>Bookmarks and cards are made to order. Send a request, wait for my reply with the price, then <a href="#pay-venmo">pay with Venmo</a>.</p></section>
     <header class="hero" id="top">
       <div class="hero-ocean" aria-hidden="true">
         <video class="underwater-still" muted playsinline preload="auto" tabindex="-1">
