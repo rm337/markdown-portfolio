@@ -7,7 +7,7 @@
   const tabs = [["ocean", 'Inkspirations<span class="isw-w">&nbsp;Studios</span>'], ["ink", "InkSults"], ["teks", "TEKS MEX"]]
     .map(([id, name]) => `<a href="${id === here ? "/" : urls[id]}"${id === here ? ' aria-current="true"' : ""}>${name}</a>`).join("");
   const panels = [
-    ["ocean", '<span class="door-p"><img src="https://oceanofink.com/assets/images/front-door-submersion.webp" alt=""></span>', "Inkspirations Studios", "Original art, lettering and design."],
+    ["ocean", '<span class="door-p"><img src="https://oceanofink.com/assets/images/front-door-ink-letters.webp" alt="" style="object-position:50% 50%"></span>', "Inkspirations Studios", "Original art, lettering and design."],
     ["ink", '<span class="door-p door-y" aria-hidden="true"><span>YU<i>/</i><b>CK</b></span></span>', "InkSults", "Wordplay made to be worn."],
     ["teks", '<span class="door-p door-t" aria-hidden="true">TEKS<br>MEX</span>', "TEKS MEX", "Art supplies and Java Jive coffee."]
   ].map(([id, picture, name, line]) => `<a href="${id === here ? "#enter" : urls[id]}">${picture}<span class="door-x"><strong>${name}</strong><span>${line}</span></span></a>`).join("");
