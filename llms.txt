@@ -155,14 +155,13 @@ The gallery contains 21 curated entries and is rendered by portfolio.js. Entries
 
 ## Middle Zone and Behind The Curtain
 
-- Ocean of Ink / Room Hub: rooms.html#ocean-of-ink
-- Writing Room: rooms.html#writing-room
+- Ocean of Ink / Room Hub: ocean-of-ink.html
+- Writing Room: portfolio.html#writing
 - Music Room: rooms.html#music-room
 - Studio Map: site-map.html
 
 Contextual deeper pages:
 - Flight Deck: flight-deck.html
-- BeatForge Studio / Music Room: beats.html
 - Studio Process / How Robert Builds: systems-i-built.html
 - Merch Concept Foundry: merch-foundry.html
 - T-Shirt Design Lab: t-shirt-design-lab.html
@@ -170,7 +169,6 @@ Contextual deeper pages:
 - IRIS / Studio Card: identity-card.html
 
 Private workflow pages:
-- Commission Request / Lead Intake: lead-intake.html
 - Guest Registry: guest-registry.html
 
 ## Writing / Poem

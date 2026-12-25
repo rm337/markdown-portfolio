@@ -39,6 +39,8 @@ button,input,select,textarea{font:inherit}a{color:inherit}.lab-shell{position:re
   </aside>
 </header>
 
+<div id="shirt-maker"></div>
+
 <section class="machine-shell" id="spitterMachine">
   <div class="machine-head"><div><p class="kicker">One package / four stations</p><h2>Input → Cross-Mix → Route → Output</h2></div><span class="status" id="machineStatus">Waiting for something to wear</span></div>
   <div class="machine-grid">
@@ -66,7 +68,7 @@ button,input,select,textarea{font:inherit}a{color:inherit}.lab-shell{position:re
           <div class="output-cell"><strong>Type / Color</strong><p id="outputType">—</p></div>
         </div>
         <p class="route-note" id="outputWhy">The router will explain why the collision might work.</p>
-        <div class="router-row"><button class="btn mint" id="routeToWall" type="button">Route to Concept Wall</button><a class="btn" id="routeToFabricator" href="https://robert-marleton.lovable.app/fabricator" target="_blank" rel="noopener">Send to Idea Fabricator</a></div>
+        <div class="router-row"><button class="btn primary" id="outputToShirt" type="button">Put It on a Shirt</button><button class="btn mint" id="routeToWall" type="button">Route to Concept Wall</button><a class="btn" id="routeToFabricator" href="https://robert-marleton.lovable.app/fabricator" target="_blank" rel="noopener">Send to Idea Fabricator</a></div>
       </div>
     </section>
   </div>
@@ -83,7 +85,7 @@ button,input,select,textarea{font:inherit}a{color:inherit}.lab-shell{position:re
     <div class="detail-body">
       <div class="shirt-board"><div class="shirt-panel"><strong id="frontIdea">Front idea</strong><span>Front Design</span></div><div class="shirt-panel"><strong id="backIdea">Back idea</strong><span>Back Design</span></div></div>
       <div class="detail-grid"><div class="detail-item"><strong>Notes</strong><p id="detailNotes"></p></div><div class="detail-item"><strong>Audience</strong><p id="detailAudience"></p></div><div class="detail-item"><strong>Studio Fit</strong><p id="detailAppeal"></p></div></div>
-      <div class="actions"><button class="btn primary" type="button" id="saveIdea">Save Note</button><button class="btn" type="button" id="promoteIdea">Mark For Review</button><button class="btn" type="button" id="archiveIdea">Set Aside</button></div>
+      <div class="actions"><button class="btn primary" type="button" id="ideaToShirt">Put It on a Shirt</button><button class="btn" type="button" id="saveIdea">Save Note</button><button class="btn" type="button" id="promoteIdea">Mark For Review</button><button class="btn" type="button" id="archiveIdea">Set Aside</button></div>
       <p class="saved-line" id="actionMessage"></p>
     </div>
   </aside>
@@ -190,13 +192,15 @@ button,input,select,textarea{font:inherit}a{color:inherit}.lab-shell{position:re
   function markAction(action){const item=concepts[selected];const key="inkTshirtLabActions";const saved=JSON.parse(localStorage.getItem(key)||"[]");saved.unshift({title:item.title,action,date:new Date().toLocaleString()});localStorage.setItem(key,JSON.stringify(saved.slice(0,20)));message.textContent=`${action}: ${item.title}`}
   function renderPhraseWall(){document.getElementById("quoteWall").innerHTML=phraseBank.slice(0,7).map(x=>`<li>${esc(x)}</li>`).join("")}
 
-  document.getElementById("spitShirt").addEventListener("click",makeOutput);document.getElementById("remixShirt").addEventListener("click",makeOutput);document.getElementById("randomPhrase").addEventListener("click",()=>{input.value=pick(phraseBank);status.textContent="Phrase loaded into hopper"});document.getElementById("clearInput").addEventListener("click",()=>{input.value="";status.textContent="Hopper cleared"});document.getElementById("routeToWall").addEventListener("click",saveLatest);document.getElementById("saveIdea").addEventListener("click",()=>markAction("Saved idea"));document.getElementById("promoteIdea").addEventListener("click",()=>markAction("Marked for review"));document.getElementById("archiveIdea").addEventListener("click",()=>markAction("Set aside"));filter.addEventListener("change",renderCards);
+  document.getElementById("spitShirt").addEventListener("click",makeOutput);document.getElementById("remixShirt").addEventListener("click",makeOutput);document.getElementById("randomPhrase").addEventListener("click",()=>{input.value=pick(phraseBank);status.textContent="Phrase loaded into hopper"});document.getElementById("clearInput").addEventListener("click",()=>{input.value="";status.textContent="Hopper cleared"});document.getElementById("routeToWall").addEventListener("click",saveLatest);document.getElementById("outputToShirt").addEventListener("click",()=>{if(!latest){status.textContent="Press Cross-Mix & Spit first";return}window.shirtMaker.set({front:latest.front,from:"T-Shirt Spitter"})});document.getElementById("ideaToShirt").addEventListener("click",()=>{const item=concepts[selected];window.shirtMaker.set({front:item.front,back:item.category==="Spitter Output"?"":item.back,from:"T-Shirt Design Lab"})});document.getElementById("saveIdea").addEventListener("click",()=>markAction("Saved idea"));document.getElementById("promoteIdea").addEventListener("click",()=>markAction("Marked for review"));document.getElementById("archiveIdea").addEventListener("click",()=>markAction("Set aside"));filter.addEventListener("change",renderCards);
 
-  const params=new URLSearchParams(location.search);const incoming=(params.get("seed")||"").trim();if(incoming){input.value=incoming;status.textContent="Incoming seed received from another room";setTimeout(makeOutput,350)}
+  const params=new URLSearchParams(location.search);const incoming=(params.get("seed")||"").trim();if(incoming){input.value=incoming;status.textContent="Your idea is loaded"}
   fetch("data/robertisms.json").then(r=>r.ok?r.json():null).then(data=>{(data?.records||[]).forEach(r=>{const p=(r.title||"").trim();if(p&&!phraseBank.includes(p))phraseBank.push(p)});renderPhraseWall()}).catch(()=>{});
   renderCards();renderDetail();renderPhraseWall();
 })();
 </script>
-<script src="js/rooms.js?v=20260823-spitter-package"></script>
+<script src="js/rooms.js?v=20261225"></script>
+<script src="shared/print-request.js"></script>
+<script src="js/shirt-maker.js?v=20261225"></script>
 </body>
 </html>

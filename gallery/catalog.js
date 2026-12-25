@@ -1,15 +1,15 @@
 (() => {
-  const baseMoney = (value, currency = 'USD') => value == null ? 'Price not assigned' : new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(value);
-  const money = (value, currency = 'USD') => value == null ? 'Price not assigned' : `Starting at ${baseMoney(value, currency)}`;
-  const availabilityLabel = value => ({ available: 'Available', pending_classification: 'Pending classification', sold: 'Sold', unavailable: 'Unavailable' }[value] || 'Status pending');
+  const baseMoney = (value, currency = 'USD') => value == null ? 'Ask for price' : new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(value);
+  const money = (value, currency = 'USD') => value == null ? 'Ask for price' : `Starting at ${baseMoney(value, currency)}`;
+  const availabilityLabel = value => ({ available: 'Available', pending_classification: 'Ask for details', sold: 'Sold', unavailable: 'Unavailable' }[value] || 'Ask for details');
   const authLabel = item => {
     if (item.authentication_id) return item.authentication_id;
     if (item.edition_type === 'Open Edition') return 'Open edition • no unique edition ID';
-    if (item.edition_type === 'Unassigned') return 'Authentication not assigned';
+    if (item.edition_type === 'Unassigned') return 'Ask for details';
     return 'Fluid Soul authentication available';
   };
   const editionLabel = item => {
-    if (!item || item.edition_type === 'Unassigned') return 'Pending classification';
+    if (!item || item.edition_type === 'Unassigned') return 'Ask for details';
     if (['Limited Edition', 'Limited Series'].includes(item.edition_type) && item.edition_number && item.edition_size) return `${item.edition_type} • ${item.edition_number}/${item.edition_size}`;
     return item.edition_type;
   };

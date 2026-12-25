@@ -55,7 +55,9 @@ function checkFile(fromFile, reference, kind) {
     const escaped = fragment.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const dynamicRoom = relative.replaceAll("\\", "/") === "rooms.html"
       && new RegExp(`id:\\s*["']${escaped}["']`, "i").test(fs.readFileSync(path.join(root, "js/rooms.js"), "utf8"));
-    if (!new RegExp(`(?:id|name)=["']${escaped}["']`, "i").test(target) && !dynamicRoom) {
+    // shared/venmo.js and js/shirt-maker.js add their sections when the page loads.
+    const dynamicSection = fragment === "pay-venmo" && target.includes("shared/venmo.js");
+    if (!new RegExp(`(?:id|name)=["']${escaped}["']`, "i").test(target) && !dynamicRoom && !dynamicSection) {
       errors.push(`${fromFile}: missing fragment #${fragment} in ${relative}`);
     }
   }

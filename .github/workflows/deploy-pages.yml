@@ -27,10 +27,15 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload complete static site
+      # Only customer-facing files are published. Backend notes, scripts, tools and
+      # retired pages stay in the project but never reach oceanofink.com.
+      - name: Collect public files
+        run: node scripts/build-public-site.mjs _site
+
+      - name: Upload public site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment

@@ -26,7 +26,7 @@
       id: "t-shirt-design-lab",
       title: "T-Shirt Design Lab",
       subtitle: "Where wearable ideas get developed.",
-      description: "Take shirt sparks, Robert's Puns, strange phrases, and Fabricator discoveries into a dedicated concept-development room.",
+      description: "Take shirt sparks, Robert's Puns, strange phrases, and Fabricator discoveries and see them on a real shirt.",
       url: "t-shirt-design-lab.html",
       accent: "#83f3ba",
       category: "Apparel Lab",
@@ -60,16 +60,6 @@
       url: "water-room.html",
       accent: "#a7edf3",
       category: "Immersive Room",
-      status: "Interactive"
-    },
-    {
-      id: "grand-unified-studio",
-      title: "The Grand Unified Studio",
-      subtitle: "The living blueprint beneath every room.",
-      description: "Explore the creative architecture that connects studio departments, experiments, and repeatable systems.",
-      url: "grand-unified-studio.html",
-      accent: "#69cfff",
-      category: "Creative Systems",
       status: "Interactive"
     },
     {
@@ -110,16 +100,6 @@
       url: "photography.html",
       accent: "#72c8dd",
       category: "Photography",
-      status: "Open"
-    },
-    {
-      id: "writing-room",
-      title: "Writing Room",
-      subtitle: "Words, expressions, and reflective studio writing.",
-      description: "A dedicated room for original writing, poetry, and word-based creative work.",
-      url: "rooms.html#writing-room",
-      accent: "#ffe6ad",
-      category: "Writing",
       status: "Open"
     },
     {
@@ -208,7 +188,7 @@
     const FABRICATOR = "https://robert-marleton.lovable.app/fabricator";
     const params = new URLSearchParams(window.location.search);
     const incomingSeed = (params.get("seed") || "").trim();
-    const incomingWhy = (params.get("why") || params.get("context") || "").trim();
+    const incomingWhy = (params.get("why") || params.get("context") || params.get("explanation") || "").trim();
     const incomingVisual = (params.get("visual") || "").trim();
     const incomingSource = (params.get("source") || "").trim();
 
@@ -222,7 +202,7 @@
     const bridge = document.createElement("section");
     bridge.id = "fabricatorCahoots";
     bridge.className = "panel cahoots-bridge";
-    bridge.innerHTML = `<div class="cahoots-inner"><div><p class="kicker">Idea Fabricator × T-Shirt Design Lab</p><h2>Fabricate the thought here. Develop the wearable there.</h2><p>The Idea Fabricator can knock a phrase around, collide meanings, and find new directions. This lab takes the strongest wearable sparks and develops them into shirt concepts.</p></div><div class="cahoots-actions"><a class="btn primary" id="fabricateSelected" href="${FABRICATOR}">Fabricate Selected Idea</a><a class="btn" href="${FABRICATOR}" target="_blank" rel="noopener">Open Idea Fabricator</a><a class="btn" href="robertisms.html">Robert's Puns</a></div></div>`;
+    bridge.innerHTML = `<div class="cahoots-inner"><div><p class="kicker">Idea Fabricator × T-Shirt Design Lab</p><h2>Fabricate the thought here. Develop the wearable there.</h2><p>The Idea Fabricator can knock a phrase around, collide meanings, and find new directions. This lab takes the strongest wearable sparks and puts them on a shirt.</p></div><div class="cahoots-actions"><a class="btn primary" id="fabricateSelected" href="${FABRICATOR}">Fabricate Selected Idea</a><a class="btn" href="${FABRICATOR}" target="_blank" rel="noopener">Open Idea Fabricator</a><a class="btn" href="robertisms.html">Robert's Puns</a></div></div>`;
     header.insertAdjacentElement("afterend", bridge);
 
     function selectedSeed() {

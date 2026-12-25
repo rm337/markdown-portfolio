@@ -90,7 +90,6 @@
       <a href="portfolio.html">Portfolio</a>
       <a href="#pricing">Shop My Art</a>
       <a href="#production-stores">Custom Print Options</a>
-      <a href="studio-resources.html">Studio Resources</a>
       <a href="#order-builder">Order</a>
       <a href="index.html#contact">Contact</a>
     </div>
@@ -107,7 +106,6 @@
         <a class="btn" href="shop.html">All Shop Options</a>
         <a class="btn" href="#order-builder">Request Custom Work</a>
         <a class="btn" href="portfolio.html">Return to the Gallery</a>
-        <a class="btn" href="studio-resources.html">Studio Resources</a>
       </div>
     </header>
 
@@ -193,8 +191,6 @@
       <div class="order-layout">
         <form class="order-form" id="orderForm">
           <div class="field-grid">
-            <label>Your name<input id="customerName" name="name" autocomplete="name" required></label>
-            <label>Your email<input id="customerEmail" name="email" type="email" autocomplete="email" required></label>
             <label>What would you like?
               <select id="product" name="product" required>
                 <option value="">Choose one</option>
@@ -207,7 +203,7 @@
             <label class="wide">Details<textarea id="details" name="details" placeholder="Tell Robert about the project, colors, room, deadline, or any questions."></textarea></label>
           </div>
           <div class="actions">
-            <button class="btn primary" type="submit">Prepare Request Email</button>
+            <button class="btn primary" type="submit">Continue to Request Form</button>
             <a class="btn" href="shop.html">Shop Prints & Products</a>
             <a class="btn" href="https://form.jotform.com/263066671685063" target="_blank" rel="noopener noreferrer">Ask a Question</a>
           </div>
@@ -309,26 +305,20 @@
         event.preventDefault();
         if (!form.reportValidity()) return;
         const value = id => document.getElementById(id).value.trim();
-        const subject = `Inkspirations Studios Custom Work Request — ${value('product')}`;
-        const body = [
-          'Hello Robert,',
-          '',
-          'I would like to discuss custom work with Inkspirations Studios.',
-          '',
-          `Name: ${value('customerName')}`,
-          `Email: ${value('customerEmail')}`,
-          `Product: ${value('product')}`,
-          `Artwork or project: ${value('artwork') || 'Not specified'}`,
-          `Preferred size or quantity: ${value('size') || 'Not specified'}`,
-          '',
-          'Details:',
-          value('details') || 'Please contact me to discuss the available options.',
-          '',
-          'I understand that the scope, schedule, and price will be confirmed in writing before custom work begins.'
-        ].join('\n');
-        const target = /commission/i.test(value('product')) ? 'https://form.jotform.com/262514078519057' : 'https://form.jotform.com/263066671685063';
-        document.getElementById('formStatus').textContent = 'The secure request form is opening in a new tab. Please paste or retype your details there.';
-        window.open(target, '_blank', 'noopener');
+        const title = value('artwork') || value('product');
+        const details = value('details') || 'Please contact me to discuss the options.';
+        const fields = {
+          q8_radio6: 'Custom Commission',
+          q9_textbox7: title,
+          q10_number8: '0',
+          q17_textbox15: [value('product'), value('size')].filter(Boolean).join(', '),
+          q21_textarea19: details,
+          q22_textbox20: title,
+          q31_textarea29: 'Price is set to 0 until Robert confirms it.'
+        };
+        const query = Object.entries(fields).map(([key, text]) => `${key}=${encodeURIComponent(text)}`).join('&');
+        document.getElementById('formStatus').textContent = 'The form opened in a new tab with your details filled in. Add your name, phone and email, then send it.';
+        window.open(`https://form.jotform.com/262514078519057?${query}`, '_blank', 'noopener');
       });
     })();
   </script>

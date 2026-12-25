@@ -10,14 +10,13 @@
 </style>
 </head>
 <body>
-<header><div class="brand"><b>FLUID SOUL GALLERY</b><small>A Little Ink. A Lot of Soul. The Color Blue.</small></div><button class="btn" onclick="openUpload()">Upload Artwork</button></header>
+<header><div class="brand"><b>FLUID SOUL GALLERY</b><small>A Little Ink. A Lot of Soul. The Color Blue.</small></div><a class="btn" href="../index.html">Home</a></header>
 <main>
 <section class="hero"><h1>Fluid<br>Soul.</h1><p>Original artwork and digital pieces by Robert Marleton. Order artwork, explore professionally fulfilled prints, or begin a custom commission.</p><div class="policy"><b>FLUID SOUL IS DIGITAL-FIRST.</b><br>Digital work is delivered securely online. Physical prints and merchandise are produced and shipped by fulfillment partners. Fluid Soul does not personally package or ship customer orders.</div></section>
 <h2>The Collection</h2><div id="count" style="color:#888;margin-bottom:20px"></div><div id="grid" class="grid"></div>
 </main>
 <div id="viewer" class="panel"><div class="top"><button class="btn" onclick="step(-1)">← Previous</button><button class="btn" onclick="closePanel('viewer')">Close ×</button><button class="btn" onclick="step(1)">Next →</button></div><div class="box"><img id="big"><div class="eyebrow">Fluid Soul Gallery</div><h2 id="title"></h2><div id="kind" style="color:#999"></div><p id="desc"></p><div class="meta"><div><small>Edition status</small><span id="edition"></span></div><div><small>Authentication</small><span id="auth"></span></div></div><div class="actions"><button class="btn blue" onclick="openOrder()">Order / Purchase</button><button class="btn" onclick="openPurchase()">Prints / Merchandise</button><button class="btn" onclick="copyLink()">Copy Link</button></div></div></div>
 <div id="purchase" class="panel"><div class="top"><b>PURCHASE OPTIONS</b><button class="btn" onclick="closePanel('purchase')">Close ×</button></div><div class="box"><div class="eyebrow">Fluid Soul</div><h2 id="pt"></h2><div class="buygrid"><button class="btn blue" onclick="openOrder()">ORDER ARTWORK / DIGITAL EDITION</button><a class="btn" href="https://robert-marleton.pixels.com" target="_blank" rel="noopener">SHOP PROFESSIONALLY FULFILLED PRINTS</a><button class="btn" onclick="openOrder()">CUSTOM ORDER / MERCHANDISE REQUEST</button></div><p class="note">No purchase request is sent by email. Digital work is delivered securely online. Physical prints and merchandise are handled by fulfillment partners, not personally shipped by Fluid Soul.</p></div></div>
-<div id="upload" class="panel"><div class="top"><b>PREVIEW ARTWORK</b><button class="btn" onclick="closePanel('upload')">Close ×</button></div><div class="box upload"><h2>Preview Artwork</h2><input id="uf" type="file" accept="image/*"><input id="ut" placeholder="Artwork title"><input id="uk" placeholder="Medium / type"><textarea id="ud" placeholder="Short description"></textarea><button class="btn blue" onclick="addLocal()">Add Preview</button><p class="note">Browser-local preview only. Protected source files are not overwritten.</p></div></div>
 <script>
 const orderForm='https://form.jotform.com/262514078519057';
 const works=[

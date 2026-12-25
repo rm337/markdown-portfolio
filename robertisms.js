@@ -77,7 +77,7 @@
     url.searchParams.set("seed", item.shareQuote || item.title || "");
     url.searchParams.set("source", "roberts-puns");
     if (item.story) url.searchParams.set("why", item.story);
-    return url.pathname + url.search;
+    return url.pathname + url.search + "#shirt-maker";
   }
 
   function haystack(item) {
